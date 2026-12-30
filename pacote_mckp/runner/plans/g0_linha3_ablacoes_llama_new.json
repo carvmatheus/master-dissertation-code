@@ -1,0 +1,32 @@
+{
+  "name": "G0 Linha 3 — Greedy, sem posição (H2 w=0.75/0.25/0), sem transição (H3 mu=0), Llama casos novos",
+  "jobs": [
+    {
+      "label": "l3_greedy_llama_new",
+      "model": "llama3.1:8b-instruct-q8_0",
+      "num_ctx": 2048,
+      "strategies": ["mckp"],
+      "mckp_config": "../configs/mckp_greedy.json",
+      "frozen_data_dir": "${NEW_FROZEN_DIR}",
+      "dataset_role": "new_cases"
+    },
+    {
+      "label": "l3_h2_sem_posicao_llama_new",
+      "model": "llama3.1:8b-instruct-q8_0",
+      "num_ctx": 2048,
+      "strategies": ["mckp"],
+      "mckp_config": "../configs/mckp_h2_sem_posicao.json",
+      "frozen_data_dir": "${NEW_FROZEN_DIR}",
+      "dataset_role": "new_cases"
+    },
+    {
+      "label": "l3_h3_sem_transicao_llama_new",
+      "model": "llama3.1:8b-instruct-q8_0",
+      "num_ctx": 2048,
+      "strategies": ["mckp"],
+      "mckp_config": "../configs/mckp_h3_sem_transicao.json",
+      "frozen_data_dir": "${NEW_FROZEN_DIR}",
+      "dataset_role": "new_cases"
+    }
+  ]
+}

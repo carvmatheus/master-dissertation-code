@@ -1,0 +1,36 @@
+{
+  "description": "Exatos 115 casos antigos binding (n20_v8, 2.048) em JSONL congelado, indexados por linha verificada.",
+  "total_rows": 115,
+  "files": {
+    "longbench": {
+      "path": "/home/matheus/OpenBot/Shared/mckp-icml/work-friday/stats/old_115_frozen_datasets/longbench.jsonl",
+      "rows": 20,
+      "sha256": "f6d167a8a2a327455c88042d4b0315aebe8939966476b777056737b6c2e2eb50"
+    },
+    "zeroscrolls": {
+      "path": "/home/matheus/OpenBot/Shared/mckp-icml/work-friday/stats/old_115_frozen_datasets/zeroscrolls.jsonl",
+      "rows": 20,
+      "sha256": "d082c8c8d7306b1ad26ebfe627f5b3aa47ca6ede6717716f86a0a9bcb924670f"
+    },
+    "naturalquestions": {
+      "path": "/home/matheus/OpenBot/Shared/mckp-icml/work-friday/stats/old_115_frozen_datasets/naturalquestions.jsonl",
+      "rows": 20,
+      "sha256": "df385878a6c568334d56653bf5ec3f1797634f43f310c2f97941c9d5b2c9453e"
+    },
+    "hotpotqa": {
+      "path": "/home/matheus/OpenBot/Shared/mckp-icml/work-friday/stats/old_115_frozen_datasets/hotpotqa.jsonl",
+      "rows": 15,
+      "sha256": "84dfe064557a227c728c3ecccb583152a66746dc8681ffe7dd4d0cbb422c547d"
+    },
+    "musique": {
+      "path": "/home/matheus/OpenBot/Shared/mckp-icml/work-friday/stats/old_115_frozen_datasets/musique.jsonl",
+      "rows": 20,
+      "sha256": "049d512cf23339b0c2fab1350d0416f580aad5312585da4da5abd87f8ec7e6f8"
+    },
+    "meeting_summarization": {
+      "path": "/home/matheus/OpenBot/Shared/mckp-icml/work-friday/stats/old_115_frozen_datasets/meeting_summarization.jsonl",
+      "rows": 20,
+      "sha256": "67b81e923586fd0f6853124dfa838694f15fcdebcba93668270cce7dc24501c8"
+    }
+  }
+}

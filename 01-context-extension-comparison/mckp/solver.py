@@ -190,6 +190,79 @@ class MCKPSolver:
         )
 
 
+def greedy_select(
+    options: List[List[CompressionOption]], budget: int
+) -> Solution:
+    """Seleção gulosa determinística por densidade marginal, sem DP e sem lookahead de mu.
+
+    Regra documentada (R5):
+    1. Base viável: cada partição começa em sua opção de menor custo do cardápio
+       (desempate por maior valor e depois menor índice da opção). Quando a
+       omissão tem custo zero, ela é a base natural das partições não protegidas.
+    2. Se a soma desses custos mínimos exceder `budget`, nenhuma combinação do
+       cardápio cabe e levanta `InfeasibleMCKPError` (mesmo contrato da DP).
+    3. A cada passo, entre as trocas que aumentam estritamente o custo da partição
+       (dc > 0), têm ganho de valor positivo (dv = novo_valor - valor_atual > 0) e
+       cabem no orçamento restante (dc <= restante), escolhe a de maior densidade
+       marginal dv/dc. Desempate estável: maior dv, depois menor dc, depois menor
+       índice de partição j e menor índice da opção no cardápio da classe.
+    4. Cada partição recebe exatamente uma opção do cardápio e o custo total nunca
+       ultrapassa `budget`. Ignora mu (sem penalização de transição) e usa custos
+       exatos (budget_bucket é parâmetro exclusivo da DP). `Solution.total_value`
+       é a soma aditiva Q_{j,o} das opções escolhidas.
+    """
+    if not options:
+        return Solution(chosen=[], total_value=0.0, total_cost=0)
+    MCKPSolver._validate(options, budget)
+
+    chosen_idx: List[int] = []
+    for class_options in options:
+        base_idx = min(
+            range(len(class_options)),
+            key=lambda o: (class_options[o].token_cost, -class_options[o].value, o),
+        )
+        chosen_idx.append(base_idx)
+
+    total_cost = sum(
+        options[j][chosen_idx[j]].token_cost for j in range(len(options))
+    )
+    if total_cost > budget:
+        raise InfeasibleMCKPError(
+            f"nenhuma solução viável para {len(options)} partições e orçamento {budget}"
+        )
+
+    remaining = budget - total_cost
+    while True:
+        best_key = None
+        best_move = None
+        for j, class_options in enumerate(options):
+            current = class_options[chosen_idx[j]]
+            for o_idx, cand in enumerate(class_options):
+                dc = cand.token_cost - current.token_cost
+                if dc <= 0 or dc > remaining:
+                    continue
+                dv = cand.value - current.value
+                if dv <= 0.0:
+                    continue
+                key = (dv / dc, dv, -dc, -j, -o_idx)
+                if best_key is None or key > best_key:
+                    best_key = key
+                    best_move = (j, o_idx)
+        if best_move is None:
+            break
+        j, o_idx = best_move
+        dc = options[j][o_idx].token_cost - options[j][chosen_idx[j]].token_cost
+        chosen_idx[j] = o_idx
+        remaining -= dc
+
+    chosen = [options[j][chosen_idx[j]] for j in range(len(options))]
+    return Solution(
+        chosen=chosen,
+        total_value=float(sum(op.value for op in chosen)),
+        total_cost=sum(op.token_cost for op in chosen),
+    )
+
+
 class UniformControlSolver:
     """Controle restrito a uma única família e taxa em todas as partições.
 

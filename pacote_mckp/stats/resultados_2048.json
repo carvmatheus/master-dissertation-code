@@ -1,0 +1,3102 @@
+{
+  "generated_at_utc": "2026-12-29T06:09:01.655862+00:00",
+  "versions": {
+    "python": "3.14.4",
+    "numpy": "2.6.0",
+    "scipy": "1.18.1"
+  },
+  "parameters": {
+    "bootstrap_n": 10000,
+    "seed": 42,
+    "seed_generator": "numpy.random.SeedSequence(42).spawn(...) -> default_rng",
+    "wilcoxon": {
+      "principal_aproximado": {
+        "zero_method": "wilcox",
+        "correction": false,
+        "alternative": "two-sided",
+        "method": "auto"
+      },
+      "aproximado_com_continuidade": {
+        "zero_method": "wilcox",
+        "correction": true,
+        "alternative": "two-sided",
+        "method": "approx"
+      },
+      "exato": {
+        "zero_method": "wilcox",
+        "correction": false,
+        "alternative": "two-sided",
+        "method": "exact"
+      }
+    },
+    "holm_families": "Família secundária histórica de tamanho 2: MCKP vs uniforme e MCKP vs Raw. Para CSVs novos, o único teste principal (MCKP vs uniforme nos casos novos) não leva Holm; secundárias novas devem declarar sua própria família."
+  },
+  "inputs": {
+    "csv_2048_n20_v8": {
+      "path": "/home/matheus/OpenBot/Shared/mckp-icml/repo/tests/ollama-local/benchmark_mckp_ctx2048_n20_v8/runs/llama3.1-8b-instruct-q8_0/ctx-2048/benchmark_results.csv",
+      "sha256": "407cb8a24c8ecf678216dbdb362d2b24830cd79bfe8e448ef748fc17fd57bc73",
+      "rows": 420
+    },
+    "csv_v7_2048": {
+      "path": "/home/matheus/OpenBot/Shared/mckp-icml/repo/tests/ollama-local/benchmark_mckp_ctx2048_v7/runs/llama3.1-8b-instruct-q8_0/ctx-2048/benchmark_results.csv",
+      "sha256": "1ff4f95b944dc08d424eee95c0603b96d692a21931a530ecf2f3aaf2f1693f80"
+    },
+    "csv_8192_v6_source": "tests/ollama-local/benchmark_mckp_v6/runs/llama3.1-8b-instruct-q8_0/ctx-8192/benchmark_results.csv"
+  },
+  "binding_rule_audit": {
+    "regra_script_original": "original = max(cost_original_tokens não nulos entre as estratégias da chave (benchmark, test_case)); budget = primeiro mckp_budget_tokens não nulo na ordem de inserção (uniform_control 140/140 presentes; mckp 139/140; raw 0/140) ou 1250 se todos nulos; binding iff original > budget (estritamente >).",
+    "n_total_cases": 140,
+    "n_binding": 115,
+    "budget_min_max_usado": [
+      1220.0,
+      1256.0
+    ],
+    "budget_fonte_contagem": {
+      "csv_mckp_uniform_control_mckp_budget_tokens": 140
+    },
+    "mckp_budget_tokens_nao_nulos_por_estrategia": {
+      "mckp_uniform_control": 140,
+      "mckp": 139,
+      "raw": 0
+    },
+    "fallback_1250_efetivamente_usado_em_quantos_casos": 0,
+    "conjunto_identico_a_budget_fixo_1250": true,
+    "conjunto_identico_a_budget_fixo_1228": true,
+    "diferenca_simetrica_vs_fixo_1250": [],
+    "casos_com_cost_original_tokens_ausente_ou_divergente": [
+      "meeting_summarization/meeting_summarization_5"
+    ]
+  },
+  "pilot_overlap_audit": {
+    "v7_binding_count": 58,
+    "n20_binding_count": 115,
+    "overlap_count": 58,
+    "v7_binding_subset_of_n20_binding": true,
+    "posterior_count": 57,
+    "n20_total_140_keys_vs_v7_70_keys_overlap": 70,
+    "score_mismatches_on_shared_70_cases_all_3_strategies": [],
+    "context_hashes_mapped_for_cases": 139
+  },
+  "failure_and_raw_audit": {
+    "uniform_empty_context_cases_115": [
+      [
+        "longbench",
+        "longbench_0"
+      ],
+      [
+        "longbench",
+        "longbench_12"
+      ],
+      [
+        "longbench",
+        "longbench_13"
+      ],
+      [
+        "longbench",
+        "longbench_14"
+      ],
+      [
+        "meeting_summarization",
+        "meeting_summarization_17"
+      ],
+      [
+        "naturalquestions",
+        "naturalquestions_17"
+      ],
+      [
+        "naturalquestions",
+        "naturalquestions_9"
+      ],
+      [
+        "zeroscrolls",
+        "zeroscrolls_11"
+      ],
+      [
+        "zeroscrolls",
+        "zeroscrolls_12"
+      ],
+      [
+        "zeroscrolls",
+        "zeroscrolls_13"
+      ],
+      [
+        "zeroscrolls",
+        "zeroscrolls_14"
+      ],
+      [
+        "zeroscrolls",
+        "zeroscrolls_15"
+      ],
+      [
+        "zeroscrolls",
+        "zeroscrolls_16"
+      ]
+    ],
+    "uniform_empty_context_count": 13,
+    "mckp_failure_case": {
+      "case": "meeting_summarization/meeting_summarization_5",
+      "error": "prompt final e reservas excederam a janela: 2049 > 2048 tokens",
+      "recorded_score_mckp": 0.0,
+      "rule_applied": "nota 0 já registrada no CSV (falha conta como 0); análise sem falhas também fornecida"
+    }
+  },
+  "slices": {
+    "n20_v8_todos_140": {
+      "slice": "n20_v8_todos_140",
+      "n_cases_in_slice": 140,
+      "n_complete_cases_all_3_strategies": 140,
+      "means_all": {
+        "mckp_uniform_control": {
+          "mean": 0.4155244178585964,
+          "std": 0.42653880016127144,
+          "n": 140
+        },
+        "mckp": {
+          "mean": 0.45733596889023614,
+          "std": 0.4324714756415633,
+          "n": 140
+        },
+        "raw": {
+          "mean": 0.39706899266323553,
+          "std": 0.4351878257153113,
+          "n": 140
+        }
+      },
+      "tokens": {
+        "mckp_uniform_control": {
+          "cost_compressed_tokens_mean": 954.1142857142858,
+          "cost_compressed_tokens_median": 1078.0,
+          "ollama_prompt_eval_tokens_median": 1160.0,
+          "ollama_prompt_eval_tokens_mean": 1028.05
+        },
+        "mckp": {
+          "cost_compressed_tokens_mean": 1180.0287769784172,
+          "cost_compressed_tokens_median": 1234.0,
+          "ollama_prompt_eval_tokens_median": 1308.0,
+          "ollama_prompt_eval_tokens_mean": 1256.388489208633
+        },
+        "raw": {
+          "cost_compressed_tokens_mean": 884.45,
+          "cost_compressed_tokens_median": 889.5,
+          "ollama_prompt_eval_tokens_median": 955.0,
+          "ollama_prompt_eval_tokens_mean": 957.6857142857143
+        }
+      },
+      "uniform_empty_context_count": 13,
+      "errors_by_strategy": {
+        "mckp_uniform_control": 0,
+        "mckp": 1,
+        "raw": 0
+      },
+      "budget_overflows_by_strategy": {
+        "mckp_uniform_control": 0,
+        "mckp": 1,
+        "raw": 0
+      },
+      "strategies_missing": [],
+      "pairs": {
+        "mckp__vs__mckp_uniform_control": {
+          "n_pairs": 140,
+          "mean_a": 0.45733596889023614,
+          "mean_b": 0.4155244178585964,
+          "mean_delta": 0.04181155103163975,
+          "median_delta": 0.0,
+          "wins": 32,
+          "ties": 90,
+          "losses": 18,
+          "wilcoxon": {
+            "principal_aproximado": {
+              "statistic": 436.5,
+              "pvalue": 0.05222001483242309,
+              "method_argument": "auto",
+              "resolved_method": "approx"
+            },
+            "aproximado_com_continuidade": {
+              "statistic": 436.5,
+              "pvalue": 0.052808156094777285,
+              "method_argument": "approx",
+              "resolved_method": "approx"
+            },
+            "exato": {
+              "statistic": 436.5,
+              "pvalue": 0.052989788310034314,
+              "method_argument": "exact",
+              "resolved_method": "exact"
+            },
+            "_params": {
+              "principal_aproximado": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "auto"
+              },
+              "aproximado_com_continuidade": {
+                "zero_method": "wilcox",
+                "correction": true,
+                "alternative": "two-sided",
+                "method": "approx"
+              },
+              "exato": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "exact"
+              }
+            },
+            "_n_nonzero_diffs": 50
+          },
+          "effect_size": {
+            "rank_biserial_correlation": 0.31529411764705884,
+            "cohens_dz": 0.14439901612892145
+          },
+          "bootstrap_paired_95ci": {
+            "low": -0.0049526450198466,
+            "high": 0.09146432414940053,
+            "n_boot": 10000,
+            "method": "percentil 2.5/97.5 da média de (a-b) em reamostras pareadas com reposição"
+          },
+          "bootstrap_cluster_document_95ci": {
+            "low": -0.007138296402429906,
+            "high": 0.09449131938824276,
+            "n_clusters": 128,
+            "n_boot": 10000,
+            "cluster_unit": "document_hash (context_sha256) quando mapeado, senão (benchmark, dataset_id)"
+          },
+          "raw_token_ratio_b_over_a": null,
+          "holm_family_mckp_vs_uniform_and_raw": {
+            "adjusted_p_approx": 0.05900442060261018,
+            "adjusted_p_exact": 0.05853865705493799,
+            "family_size": 2,
+            "significant_holm_approx_alpha_0_05": false,
+            "significant_holm_exact_alpha_0_05": false
+          }
+        },
+        "mckp__vs__raw": {
+          "n_pairs": 140,
+          "mean_a": 0.45733596889023614,
+          "mean_b": 0.39706899266323553,
+          "mean_delta": 0.06026697622700058,
+          "median_delta": 0.0,
+          "wins": 37,
+          "ties": 81,
+          "losses": 22,
+          "wilcoxon": {
+            "principal_aproximado": {
+              "statistic": 597.0,
+              "pvalue": 0.02950221030130509,
+              "method_argument": "auto",
+              "resolved_method": "approx"
+            },
+            "aproximado_com_continuidade": {
+              "statistic": 597.0,
+              "pvalue": 0.02978551024325917,
+              "method_argument": "approx",
+              "resolved_method": "approx"
+            },
+            "exato": {
+              "statistic": 597.0,
+              "pvalue": 0.029269328527468996,
+              "method_argument": "exact",
+              "resolved_method": "exact"
+            },
+            "_params": {
+              "principal_aproximado": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "auto"
+              },
+              "aproximado_com_continuidade": {
+                "zero_method": "wilcox",
+                "correction": true,
+                "alternative": "two-sided",
+                "method": "approx"
+              },
+              "exato": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "exact"
+              }
+            },
+            "_n_nonzero_diffs": 59
+          },
+          "effect_size": {
+            "rank_biserial_correlation": 0.3254237288135593,
+            "cohens_dz": 0.16806012806905818
+          },
+          "bootstrap_paired_95ci": {
+            "low": 0.0014374235747715524,
+            "high": 0.12015596275427351,
+            "n_boot": 10000,
+            "method": "percentil 2.5/97.5 da média de (a-b) em reamostras pareadas com reposição"
+          },
+          "bootstrap_cluster_document_95ci": {
+            "low": 0.0008371667211015151,
+            "high": 0.12192962576796136,
+            "n_clusters": 128,
+            "n_boot": 10000,
+            "cluster_unit": "document_hash (context_sha256) quando mapeado, senão (benchmark, dataset_id)"
+          },
+          "raw_token_ratio_b_over_a": null,
+          "holm_family_mckp_vs_uniform_and_raw": {
+            "adjusted_p_approx": 0.05900442060261018,
+            "adjusted_p_exact": 0.05853865705493799,
+            "family_size": 2,
+            "significant_holm_approx_alpha_0_05": false,
+            "significant_holm_exact_alpha_0_05": false
+          }
+        }
+      },
+      "raw_vs_mckp_token_fairness": {
+        "n_comparable_cases": 139,
+        "raw_fewer_context_tokens_cases": 133,
+        "median_ratio_raw_over_mckp_context_tokens": 0.726461038961039
+      },
+      "analysis_excluding_error_cases": {
+        "mckp__vs__mckp_uniform_control": {
+          "n_pairs": 139,
+          "mean_delta": 0.042182885366893484,
+          "p_approx": 0.05228363779790302
+        },
+        "mckp__vs__raw": {
+          "n_pairs": 139,
+          "mean_delta": 0.06154693331369503,
+          "p_approx": 0.025299716827667258
+        }
+      }
+    },
+    "antigos_n20_binding_115": {
+      "slice": "antigos_n20_binding_115",
+      "n_cases_in_slice": 115,
+      "n_complete_cases_all_3_strategies": 115,
+      "means_all": {
+        "mckp_uniform_control": {
+          "mean": 0.3254210304365521,
+          "std": 0.3829779644653475,
+          "n": 115
+        },
+        "mckp": {
+          "mean": 0.3763220490837657,
+          "std": 0.4020850578438537,
+          "n": 115
+        },
+        "raw": {
+          "mean": 0.29425790411176506,
+          "std": 0.38477421532837874,
+          "n": 115
+        }
+      },
+      "tokens": {
+        "mckp_uniform_control": {
+          "cost_compressed_tokens_mean": 956.5826086956522,
+          "cost_compressed_tokens_median": 1097.0,
+          "ollama_prompt_eval_tokens_median": 1173.0,
+          "ollama_prompt_eval_tokens_mean": 1031.982608695652
+        },
+        "mckp": {
+          "cost_compressed_tokens_mean": 1232.061403508772,
+          "cost_compressed_tokens_median": 1238.0,
+          "ollama_prompt_eval_tokens_median": 1314.0,
+          "ollama_prompt_eval_tokens_mean": 1310.4298245614036
+        },
+        "raw": {
+          "cost_compressed_tokens_mean": 882.0695652173913,
+          "cost_compressed_tokens_median": 872.0,
+          "ollama_prompt_eval_tokens_median": 941.0,
+          "ollama_prompt_eval_tokens_mean": 956.6782608695652
+        }
+      },
+      "uniform_empty_context_count": 13,
+      "errors_by_strategy": {
+        "mckp_uniform_control": 0,
+        "mckp": 1,
+        "raw": 0
+      },
+      "budget_overflows_by_strategy": {
+        "mckp_uniform_control": 0,
+        "mckp": 1,
+        "raw": 0
+      },
+      "strategies_missing": [],
+      "pairs": {
+        "mckp__vs__mckp_uniform_control": {
+          "n_pairs": 115,
+          "mean_a": 0.3763220490837657,
+          "mean_b": 0.3254210304365521,
+          "mean_delta": 0.050901018647213615,
+          "median_delta": 0.0,
+          "wins": 32,
+          "ties": 65,
+          "losses": 18,
+          "wilcoxon": {
+            "principal_aproximado": {
+              "statistic": 436.5,
+              "pvalue": 0.05222001483242309,
+              "method_argument": "auto",
+              "resolved_method": "approx"
+            },
+            "aproximado_com_continuidade": {
+              "statistic": 436.5,
+              "pvalue": 0.052808156094777285,
+              "method_argument": "approx",
+              "resolved_method": "approx"
+            },
+            "exato": {
+              "statistic": 436.5,
+              "pvalue": 0.052989788310034314,
+              "method_argument": "exact",
+              "resolved_method": "exact"
+            },
+            "_params": {
+              "principal_aproximado": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "auto"
+              },
+              "aproximado_com_continuidade": {
+                "zero_method": "wilcox",
+                "correction": true,
+                "alternative": "two-sided",
+                "method": "approx"
+              },
+              "exato": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "exact"
+              }
+            },
+            "_n_nonzero_diffs": 50
+          },
+          "effect_size": {
+            "rank_biserial_correlation": 0.31529411764705884,
+            "cohens_dz": 0.15956333340235884
+          },
+          "bootstrap_paired_95ci": {
+            "low": -0.0057745865688390964,
+            "high": 0.11011938291868603,
+            "n_boot": 10000,
+            "method": "percentil 2.5/97.5 da média de (a-b) em reamostras pareadas com reposição"
+          },
+          "bootstrap_cluster_document_95ci": {
+            "low": -0.009541859121310113,
+            "high": 0.11389401642239269,
+            "n_clusters": 103,
+            "n_boot": 10000,
+            "cluster_unit": "document_hash (context_sha256) quando mapeado, senão (benchmark, dataset_id)"
+          },
+          "raw_token_ratio_b_over_a": null,
+          "holm_family_mckp_vs_uniform_and_raw": {
+            "adjusted_p_approx": 0.05222001483242309,
+            "adjusted_p_exact": 0.052989788310034314,
+            "family_size": 2,
+            "significant_holm_approx_alpha_0_05": false,
+            "significant_holm_exact_alpha_0_05": false
+          }
+        },
+        "mckp__vs__raw": {
+          "n_pairs": 115,
+          "mean_a": 0.3763220490837657,
+          "mean_b": 0.29425790411176506,
+          "mean_delta": 0.0820641449720007,
+          "median_delta": 0.0,
+          "wins": 37,
+          "ties": 57,
+          "losses": 21,
+          "wilcoxon": {
+            "principal_aproximado": {
+              "statistic": 542.5,
+              "pvalue": 0.015264684420971323,
+              "method_argument": "auto",
+              "resolved_method": "approx"
+            },
+            "aproximado_com_continuidade": {
+              "statistic": 542.5,
+              "pvalue": 0.015428460627288686,
+              "method_argument": "approx",
+              "resolved_method": "approx"
+            },
+            "exato": {
+              "statistic": 542.5,
+              "pvalue": 0.014922512398762411,
+              "method_argument": "exact",
+              "resolved_method": "exact"
+            },
+            "_params": {
+              "principal_aproximado": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "auto"
+              },
+              "aproximado_com_continuidade": {
+                "zero_method": "wilcox",
+                "correction": true,
+                "alternative": "two-sided",
+                "method": "approx"
+              },
+              "exato": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "exact"
+              }
+            },
+            "_n_nonzero_diffs": 58
+          },
+          "effect_size": {
+            "rank_biserial_correlation": 0.36586791350087666,
+            "cohens_dz": 0.2149981825936517
+          },
+          "bootstrap_paired_95ci": {
+            "low": 0.011258303453058048,
+            "high": 0.15057403496126143,
+            "n_boot": 10000,
+            "method": "percentil 2.5/97.5 da média de (a-b) em reamostras pareadas com reposição"
+          },
+          "bootstrap_cluster_document_95ci": {
+            "low": 0.008356795789158397,
+            "high": 0.15408669300661254,
+            "n_clusters": 103,
+            "n_boot": 10000,
+            "cluster_unit": "document_hash (context_sha256) quando mapeado, senão (benchmark, dataset_id)"
+          },
+          "raw_token_ratio_b_over_a": null,
+          "holm_family_mckp_vs_uniform_and_raw": {
+            "adjusted_p_approx": 0.030529368841942645,
+            "adjusted_p_exact": 0.029845024797524822,
+            "family_size": 2,
+            "significant_holm_approx_alpha_0_05": true,
+            "significant_holm_exact_alpha_0_05": true
+          }
+        }
+      },
+      "raw_vs_mckp_token_fairness": {
+        "n_comparable_cases": 114,
+        "raw_fewer_context_tokens_cases": 112,
+        "median_ratio_raw_over_mckp_context_tokens": 0.7139976958525346
+      },
+      "analysis_excluding_error_cases": {
+        "mckp__vs__mckp_uniform_control": {
+          "n_pairs": 114,
+          "mean_delta": 0.051433518122791164,
+          "p_approx": 0.05228363779790302
+        },
+        "mckp__vs__raw": {
+          "n_pairs": 114,
+          "mean_delta": 0.08381599763687375,
+          "p_approx": 0.012783311593633712
+        }
+      }
+    },
+    "piloto_58_dentro_n20": {
+      "slice": "piloto_58_dentro_n20",
+      "n_cases_in_slice": 58,
+      "n_complete_cases_all_3_strategies": 58,
+      "means_all": {
+        "mckp_uniform_control": {
+          "mean": 0.34658083869968986,
+          "std": 0.39116455925877686,
+          "n": 58
+        },
+        "mckp": {
+          "mean": 0.415855470789014,
+          "std": 0.4046648189112432,
+          "n": 58
+        },
+        "raw": {
+          "mean": 0.30649284227436163,
+          "std": 0.3791953785131739,
+          "n": 58
+        }
+      },
+      "tokens": {
+        "mckp_uniform_control": {
+          "cost_compressed_tokens_mean": 1045.844827586207,
+          "cost_compressed_tokens_median": 1120.5,
+          "ollama_prompt_eval_tokens_median": 1194.0,
+          "ollama_prompt_eval_tokens_mean": 1120.448275862069
+        },
+        "mckp": {
+          "cost_compressed_tokens_mean": 1230.0,
+          "cost_compressed_tokens_median": 1235.0,
+          "ollama_prompt_eval_tokens_median": 1310.0,
+          "ollama_prompt_eval_tokens_mean": 1307.2631578947369
+        },
+        "raw": {
+          "cost_compressed_tokens_mean": 838.948275862069,
+          "cost_compressed_tokens_median": 838.0,
+          "ollama_prompt_eval_tokens_median": 914.0,
+          "ollama_prompt_eval_tokens_mean": 913.1551724137931
+        }
+      },
+      "uniform_empty_context_count": 2,
+      "errors_by_strategy": {
+        "mckp_uniform_control": 0,
+        "mckp": 1,
+        "raw": 0
+      },
+      "budget_overflows_by_strategy": {
+        "mckp_uniform_control": 0,
+        "mckp": 1,
+        "raw": 0
+      },
+      "strategies_missing": [],
+      "pairs": {
+        "mckp__vs__mckp_uniform_control": {
+          "n_pairs": 58,
+          "mean_a": 0.415855470789014,
+          "mean_b": 0.34658083869968986,
+          "mean_delta": 0.06927463208932418,
+          "median_delta": 0.0,
+          "wins": 16,
+          "ties": 37,
+          "losses": 5,
+          "wilcoxon": {
+            "principal_aproximado": {
+              "statistic": 42.0,
+              "pvalue": 0.010622435429746111,
+              "method_argument": "auto",
+              "resolved_method": "approx"
+            },
+            "aproximado_com_continuidade": {
+              "statistic": 42.0,
+              "pvalue": 0.01116473518047618,
+              "method_argument": "approx",
+              "resolved_method": "approx"
+            },
+            "exato": {
+              "statistic": 42.0,
+              "pvalue": 0.009016036987304688,
+              "method_argument": "exact",
+              "resolved_method": "exact"
+            },
+            "_params": {
+              "principal_aproximado": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "auto"
+              },
+              "aproximado_com_continuidade": {
+                "zero_method": "wilcox",
+                "correction": true,
+                "alternative": "two-sided",
+                "method": "approx"
+              },
+              "exato": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "exact"
+              }
+            },
+            "_n_nonzero_diffs": 21
+          },
+          "effect_size": {
+            "rank_biserial_correlation": 0.6363636363636364,
+            "cohens_dz": 0.3211275092532382
+          },
+          "bootstrap_paired_95ci": {
+            "low": 0.02044411985370235,
+            "high": 0.1297119554728988,
+            "n_boot": 10000,
+            "method": "percentil 2.5/97.5 da média de (a-b) em reamostras pareadas com reposição"
+          },
+          "bootstrap_cluster_document_95ci": {
+            "low": 0.018602819202613252,
+            "high": 0.1314736929806351,
+            "n_clusters": 51,
+            "n_boot": 10000,
+            "cluster_unit": "document_hash (context_sha256) quando mapeado, senão (benchmark, dataset_id)"
+          },
+          "raw_token_ratio_b_over_a": null,
+          "holm_family_mckp_vs_uniform_and_raw": {
+            "adjusted_p_approx": 0.021244870859492223,
+            "adjusted_p_exact": 0.018032073974609375,
+            "family_size": 2,
+            "significant_holm_approx_alpha_0_05": true,
+            "significant_holm_exact_alpha_0_05": true
+          }
+        },
+        "mckp__vs__raw": {
+          "n_pairs": 58,
+          "mean_a": 0.415855470789014,
+          "mean_b": 0.30649284227436163,
+          "mean_delta": 0.10936262851465241,
+          "median_delta": 0.0,
+          "wins": 21,
+          "ties": 24,
+          "losses": 13,
+          "wilcoxon": {
+            "principal_aproximado": {
+              "statistic": 162.5,
+              "pvalue": 0.020906116372672045,
+              "method_argument": "auto",
+              "resolved_method": "approx"
+            },
+            "aproximado_com_continuidade": {
+              "statistic": 162.5,
+              "pvalue": 0.021384774392089367,
+              "method_argument": "approx",
+              "resolved_method": "approx"
+            },
+            "exato": {
+              "statistic": 162.5,
+              "pvalue": 0.02058481192216277,
+              "method_argument": "exact",
+              "resolved_method": "exact"
+            },
+            "_params": {
+              "principal_aproximado": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "auto"
+              },
+              "aproximado_com_continuidade": {
+                "zero_method": "wilcox",
+                "correction": true,
+                "alternative": "two-sided",
+                "method": "approx"
+              },
+              "exato": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "exact"
+              }
+            },
+            "_n_nonzero_diffs": 34
+          },
+          "effect_size": {
+            "rank_biserial_correlation": 0.453781512605042,
+            "cohens_dz": 0.3127350602391261
+          },
+          "bootstrap_paired_95ci": {
+            "low": 0.022303278218163837,
+            "high": 0.20249837954718636,
+            "n_boot": 10000,
+            "method": "percentil 2.5/97.5 da média de (a-b) em reamostras pareadas com reposição"
+          },
+          "bootstrap_cluster_document_95ci": {
+            "low": 0.0212283168169448,
+            "high": 0.20257815651786118,
+            "n_clusters": 51,
+            "n_boot": 10000,
+            "cluster_unit": "document_hash (context_sha256) quando mapeado, senão (benchmark, dataset_id)"
+          },
+          "raw_token_ratio_b_over_a": null,
+          "holm_family_mckp_vs_uniform_and_raw": {
+            "adjusted_p_approx": 0.021244870859492223,
+            "adjusted_p_exact": 0.02058481192216277,
+            "family_size": 2,
+            "significant_holm_approx_alpha_0_05": true,
+            "significant_holm_exact_alpha_0_05": true
+          }
+        }
+      },
+      "raw_vs_mckp_token_fairness": {
+        "n_comparable_cases": 57,
+        "raw_fewer_context_tokens_cases": 57,
+        "median_ratio_raw_over_mckp_context_tokens": 0.6825141015310233
+      },
+      "analysis_excluding_error_cases": {
+        "mckp__vs__mckp_uniform_control": {
+          "n_pairs": 57,
+          "mean_delta": 0.0706619751359549,
+          "p_approx": 0.009989902455487807
+        },
+        "mckp__vs__raw": {
+          "n_pairs": 57,
+          "mean_delta": 0.11334525460830473,
+          "p_approx": 0.015776892360498927
+        }
+      }
+    },
+    "posteriores_57_dentro_n20": {
+      "slice": "posteriores_57_dentro_n20",
+      "n_cases_in_slice": 57,
+      "n_complete_cases_all_3_strategies": 57,
+      "means_all": {
+        "mckp_uniform_control": {
+          "mean": 0.30388999746704354,
+          "std": 0.37670268390681794,
+          "n": 57
+        },
+        "mckp": {
+          "mean": 0.33609505857667094,
+          "std": 0.3989676651097079,
+          "n": 57
+        },
+        "raw": {
+          "mean": 0.2818083179112282,
+          "std": 0.3933450625886389,
+          "n": 57
+        }
+      },
+      "tokens": {
+        "mckp_uniform_control": {
+          "cost_compressed_tokens_mean": 865.7543859649123,
+          "cost_compressed_tokens_median": 1063.0,
+          "ollama_prompt_eval_tokens_median": 1146.0,
+          "ollama_prompt_eval_tokens_mean": 941.9649122807018
+        },
+        "mckp": {
+          "cost_compressed_tokens_mean": 1234.122807017544,
+          "cost_compressed_tokens_median": 1239.0,
+          "ollama_prompt_eval_tokens_median": 1319.0,
+          "ollama_prompt_eval_tokens_mean": 1313.5964912280701
+        },
+        "raw": {
+          "cost_compressed_tokens_mean": 925.9473684210526,
+          "cost_compressed_tokens_median": 905.0,
+          "ollama_prompt_eval_tokens_median": 972.0,
+          "ollama_prompt_eval_tokens_mean": 1000.9649122807018
+        }
+      },
+      "uniform_empty_context_count": 11,
+      "errors_by_strategy": {
+        "mckp_uniform_control": 0,
+        "mckp": 0,
+        "raw": 0
+      },
+      "budget_overflows_by_strategy": {
+        "mckp_uniform_control": 0,
+        "mckp": 0,
+        "raw": 0
+      },
+      "strategies_missing": [],
+      "pairs": {
+        "mckp__vs__mckp_uniform_control": {
+          "n_pairs": 57,
+          "mean_a": 0.33609505857667094,
+          "mean_b": 0.30388999746704354,
+          "mean_delta": 0.03220506110962742,
+          "median_delta": 0.0,
+          "wins": 16,
+          "ties": 28,
+          "losses": 13,
+          "wilcoxon": {
+            "principal_aproximado": {
+              "statistic": 187.0,
+              "pvalue": 0.5091114534771413,
+              "method_argument": "auto",
+              "resolved_method": "approx"
+            },
+            "aproximado_com_continuidade": {
+              "statistic": 187.0,
+              "pvalue": 0.516080787976765,
+              "method_argument": "approx",
+              "resolved_method": "approx"
+            },
+            "exato": {
+              "statistic": 187.0,
+              "pvalue": 0.522130947560072,
+              "method_argument": "exact",
+              "resolved_method": "exact"
+            },
+            "_params": {
+              "principal_aproximado": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "auto"
+              },
+              "aproximado_com_continuidade": {
+                "zero_method": "wilcox",
+                "correction": true,
+                "alternative": "two-sided",
+                "method": "approx"
+              },
+              "exato": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "exact"
+              }
+            },
+            "_n_nonzero_diffs": 29
+          },
+          "effect_size": {
+            "rank_biserial_correlation": 0.14022988505747128,
+            "cohens_dz": 0.0807436114061082
+          },
+          "bootstrap_paired_95ci": {
+            "low": -0.06706815208956451,
+            "high": 0.13632453926338362,
+            "n_boot": 10000,
+            "method": "percentil 2.5/97.5 da média de (a-b) em reamostras pareadas com reposição"
+          },
+          "bootstrap_cluster_document_95ci": {
+            "low": -0.07602542609288139,
+            "high": 0.14620113781551866,
+            "n_clusters": 52,
+            "n_boot": 10000,
+            "cluster_unit": "document_hash (context_sha256) quando mapeado, senão (benchmark, dataset_id)"
+          },
+          "raw_token_ratio_b_over_a": null,
+          "holm_family_mckp_vs_uniform_and_raw": {
+            "adjusted_p_approx": 0.528554948144558,
+            "adjusted_p_exact": 0.5536308288574219,
+            "family_size": 2,
+            "significant_holm_approx_alpha_0_05": false,
+            "significant_holm_exact_alpha_0_05": false
+          }
+        },
+        "mckp__vs__raw": {
+          "n_pairs": 57,
+          "mean_a": 0.33609505857667094,
+          "mean_b": 0.2818083179112282,
+          "mean_delta": 0.054286740665442826,
+          "median_delta": 0.0,
+          "wins": 16,
+          "ties": 33,
+          "losses": 8,
+          "wilcoxon": {
+            "principal_aproximado": {
+              "statistic": 111.0,
+              "pvalue": 0.264277474072279,
+              "method_argument": "auto",
+              "resolved_method": "approx"
+            },
+            "aproximado_com_continuidade": {
+              "statistic": 111.0,
+              "pvalue": 0.2704503719909581,
+              "method_argument": "approx",
+              "resolved_method": "approx"
+            },
+            "exato": {
+              "statistic": 111.0,
+              "pvalue": 0.27681541442871094,
+              "method_argument": "exact",
+              "resolved_method": "exact"
+            },
+            "_params": {
+              "principal_aproximado": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "auto"
+              },
+              "aproximado_com_continuidade": {
+                "zero_method": "wilcox",
+                "correction": true,
+                "alternative": "two-sided",
+                "method": "approx"
+              },
+              "exato": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "exact"
+              }
+            },
+            "_n_nonzero_diffs": 24
+          },
+          "effect_size": {
+            "rank_biserial_correlation": 0.26,
+            "cohens_dz": 0.13144865572507689
+          },
+          "bootstrap_paired_95ci": {
+            "low": -0.0503653719409067,
+            "high": 0.1600999958489269,
+            "n_boot": 10000,
+            "method": "percentil 2.5/97.5 da média de (a-b) em reamostras pareadas com reposição"
+          },
+          "bootstrap_cluster_document_95ci": {
+            "low": -0.05895955915512805,
+            "high": 0.17002538023375532,
+            "n_clusters": 52,
+            "n_boot": 10000,
+            "cluster_unit": "document_hash (context_sha256) quando mapeado, senão (benchmark, dataset_id)"
+          },
+          "raw_token_ratio_b_over_a": null,
+          "holm_family_mckp_vs_uniform_and_raw": {
+            "adjusted_p_approx": 0.528554948144558,
+            "adjusted_p_exact": 0.5536308288574219,
+            "family_size": 2,
+            "significant_holm_approx_alpha_0_05": false,
+            "significant_holm_exact_alpha_0_05": false
+          }
+        }
+      },
+      "raw_vs_mckp_token_fairness": {
+        "n_comparable_cases": 57,
+        "raw_fewer_context_tokens_cases": 55,
+        "median_ratio_raw_over_mckp_context_tokens": 0.7327447833065811
+      },
+      "analysis_excluding_error_cases": {
+        "mckp__vs__mckp_uniform_control": {
+          "n_pairs": 57,
+          "mean_delta": 0.03220506110962742,
+          "p_approx": 0.5091114534771413
+        },
+        "mckp__vs__raw": {
+          "n_pairs": 57,
+          "mean_delta": 0.054286740665442826,
+          "p_approx": 0.264277474072279
+        }
+      }
+    },
+    "v7_csv_todos_70": {
+      "slice": "v7_csv_todos_70",
+      "n_cases_in_slice": 70,
+      "n_complete_cases_all_3_strategies": 70,
+      "means_all": {
+        "mckp_uniform_control": {
+          "mean": 0.43002412349402874,
+          "std": 0.42976167043008573,
+          "n": 70
+        },
+        "mckp": {
+          "mean": 0.4874231043680402,
+          "std": 0.4295859333612684,
+          "n": 70
+        },
+        "raw": {
+          "mean": 0.4110940693130425,
+          "std": 0.4309492950667236,
+          "n": 70
+        }
+      },
+      "tokens": {
+        "mckp_uniform_control": {
+          "cost_compressed_tokens_mean": 1021.0142857142857,
+          "cost_compressed_tokens_median": 1102.5,
+          "ollama_prompt_eval_tokens_median": 1174.0,
+          "ollama_prompt_eval_tokens_mean": 1094.3428571428572
+        },
+        "mckp": {
+          "cost_compressed_tokens_mean": 1172.7826086956522,
+          "cost_compressed_tokens_median": 1231.0,
+          "ollama_prompt_eval_tokens_median": 1306.0,
+          "ollama_prompt_eval_tokens_mean": 1248.2898550724638
+        },
+        "raw": {
+          "cost_compressed_tokens_mean": 841.6857142857143,
+          "cost_compressed_tokens_median": 846.0,
+          "ollama_prompt_eval_tokens_median": 922.0,
+          "ollama_prompt_eval_tokens_mean": 914.6
+        }
+      },
+      "uniform_empty_context_count": 2,
+      "errors_by_strategy": {
+        "mckp_uniform_control": 0,
+        "mckp": 1,
+        "raw": 0
+      },
+      "budget_overflows_by_strategy": {
+        "mckp_uniform_control": 0,
+        "mckp": 1,
+        "raw": 0
+      },
+      "strategies_missing": [],
+      "pairs": {
+        "mckp__vs__mckp_uniform_control": {
+          "n_pairs": 70,
+          "mean_a": 0.4874231043680402,
+          "mean_b": 0.43002412349402874,
+          "mean_delta": 0.05739898087401147,
+          "median_delta": 0.0,
+          "wins": 16,
+          "ties": 49,
+          "losses": 5,
+          "wilcoxon": {
+            "principal_aproximado": {
+              "statistic": 42.0,
+              "pvalue": 0.010622435429746111,
+              "method_argument": "auto",
+              "resolved_method": "approx"
+            },
+            "aproximado_com_continuidade": {
+              "statistic": 42.0,
+              "pvalue": 0.01116473518047618,
+              "method_argument": "approx",
+              "resolved_method": "approx"
+            },
+            "exato": {
+              "statistic": 42.0,
+              "pvalue": 0.009016036987304688,
+              "method_argument": "exact",
+              "resolved_method": "exact"
+            },
+            "_params": {
+              "principal_aproximado": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "auto"
+              },
+              "aproximado_com_continuidade": {
+                "zero_method": "wilcox",
+                "correction": true,
+                "alternative": "two-sided",
+                "method": "approx"
+              },
+              "exato": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "exact"
+              }
+            },
+            "_n_nonzero_diffs": 21
+          },
+          "effect_size": {
+            "rank_biserial_correlation": 0.6363636363636364,
+            "cohens_dz": 0.2901504026753601
+          },
+          "bootstrap_paired_95ci": {
+            "low": 0.016513642799478076,
+            "high": 0.10932264364567164,
+            "n_boot": 10000,
+            "method": "percentil 2.5/97.5 da média de (a-b) em reamostras pareadas com reposição"
+          },
+          "bootstrap_cluster_document_95ci": {
+            "low": 0.015395155963997847,
+            "high": 0.10812415935156984,
+            "n_clusters": 66,
+            "n_boot": 10000,
+            "cluster_unit": "document_hash (context_sha256) quando mapeado, senão (benchmark, dataset_id)"
+          },
+          "raw_token_ratio_b_over_a": null,
+          "holm_family_mckp_vs_uniform_and_raw": {
+            "adjusted_p_approx": 0.021244870859492223,
+            "adjusted_p_exact": 0.018032073974609375,
+            "family_size": 2,
+            "significant_holm_approx_alpha_0_05": true,
+            "significant_holm_exact_alpha_0_05": true
+          }
+        },
+        "mckp__vs__raw": {
+          "n_pairs": 70,
+          "mean_a": 0.4874231043680402,
+          "mean_b": 0.4110940693130425,
+          "mean_delta": 0.0763290350549977,
+          "median_delta": 0.0,
+          "wins": 21,
+          "ties": 35,
+          "losses": 14,
+          "wilcoxon": {
+            "principal_aproximado": {
+              "statistic": 195.0,
+              "pvalue": 0.04912818652235689,
+              "method_argument": "auto",
+              "resolved_method": "approx"
+            },
+            "aproximado_com_continuidade": {
+              "statistic": 195.0,
+              "pvalue": 0.05008004159616931,
+              "method_argument": "approx",
+              "resolved_method": "approx"
+            },
+            "exato": {
+              "statistic": 195.0,
+              "pvalue": 0.04945776046952233,
+              "method_argument": "exact",
+              "resolved_method": "exact"
+            },
+            "_params": {
+              "principal_aproximado": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "auto"
+              },
+              "aproximado_com_continuidade": {
+                "zero_method": "wilcox",
+                "correction": true,
+                "alternative": "two-sided",
+                "method": "approx"
+              },
+              "exato": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "exact"
+              }
+            },
+            "_n_nonzero_diffs": 35
+          },
+          "effect_size": {
+            "rank_biserial_correlation": 0.38095238095238093,
+            "cohens_dz": 0.22065906896520543
+          },
+          "bootstrap_paired_95ci": {
+            "low": -0.005921038170363844,
+            "high": 0.15940044351794694,
+            "n_boot": 10000,
+            "method": "percentil 2.5/97.5 da média de (a-b) em reamostras pareadas com reposição"
+          },
+          "bootstrap_cluster_document_95ci": {
+            "low": -0.0048172092541771995,
+            "high": 0.16059896676712587,
+            "n_clusters": 66,
+            "n_boot": 10000,
+            "cluster_unit": "document_hash (context_sha256) quando mapeado, senão (benchmark, dataset_id)"
+          },
+          "raw_token_ratio_b_over_a": null,
+          "holm_family_mckp_vs_uniform_and_raw": {
+            "adjusted_p_approx": 0.04912818652235689,
+            "adjusted_p_exact": 0.04945776046952233,
+            "family_size": 2,
+            "significant_holm_approx_alpha_0_05": true,
+            "significant_holm_exact_alpha_0_05": true
+          }
+        }
+      },
+      "raw_vs_mckp_token_fairness": {
+        "n_comparable_cases": 69,
+        "raw_fewer_context_tokens_cases": 65,
+        "median_ratio_raw_over_mckp_context_tokens": 0.6957585644371941
+      },
+      "analysis_excluding_error_cases": {
+        "mckp__vs__mckp_uniform_control": {
+          "n_pairs": 69,
+          "mean_delta": 0.05837293598187579,
+          "p_approx": 0.009989902455487807
+        },
+        "mckp__vs__raw": {
+          "n_pairs": 69,
+          "mean_delta": 0.07914028279236769,
+          "p_approx": 0.039170441658264714
+        }
+      }
+    },
+    "v7_piloto_binding_58": {
+      "slice": "v7_piloto_binding_58",
+      "n_cases_in_slice": 58,
+      "n_complete_cases_all_3_strategies": 58,
+      "means_all": {
+        "mckp_uniform_control": {
+          "mean": 0.34658083869968986,
+          "std": 0.39116455925877686,
+          "n": 58
+        },
+        "mckp": {
+          "mean": 0.415855470789014,
+          "std": 0.4046648189112432,
+          "n": 58
+        },
+        "raw": {
+          "mean": 0.30649284227436163,
+          "std": 0.3791953785131739,
+          "n": 58
+        }
+      },
+      "tokens": {
+        "mckp_uniform_control": {
+          "cost_compressed_tokens_mean": 1045.844827586207,
+          "cost_compressed_tokens_median": 1120.5,
+          "ollama_prompt_eval_tokens_median": 1194.0,
+          "ollama_prompt_eval_tokens_mean": 1120.448275862069
+        },
+        "mckp": {
+          "cost_compressed_tokens_mean": 1230.0,
+          "cost_compressed_tokens_median": 1235.0,
+          "ollama_prompt_eval_tokens_median": 1310.0,
+          "ollama_prompt_eval_tokens_mean": 1307.2631578947369
+        },
+        "raw": {
+          "cost_compressed_tokens_mean": 838.948275862069,
+          "cost_compressed_tokens_median": 838.0,
+          "ollama_prompt_eval_tokens_median": 914.0,
+          "ollama_prompt_eval_tokens_mean": 913.1551724137931
+        }
+      },
+      "uniform_empty_context_count": 2,
+      "errors_by_strategy": {
+        "mckp_uniform_control": 0,
+        "mckp": 1,
+        "raw": 0
+      },
+      "budget_overflows_by_strategy": {
+        "mckp_uniform_control": 0,
+        "mckp": 1,
+        "raw": 0
+      },
+      "strategies_missing": [],
+      "pairs": {
+        "mckp__vs__mckp_uniform_control": {
+          "n_pairs": 58,
+          "mean_a": 0.415855470789014,
+          "mean_b": 0.34658083869968986,
+          "mean_delta": 0.06927463208932418,
+          "median_delta": 0.0,
+          "wins": 16,
+          "ties": 37,
+          "losses": 5,
+          "wilcoxon": {
+            "principal_aproximado": {
+              "statistic": 42.0,
+              "pvalue": 0.010622435429746111,
+              "method_argument": "auto",
+              "resolved_method": "approx"
+            },
+            "aproximado_com_continuidade": {
+              "statistic": 42.0,
+              "pvalue": 0.01116473518047618,
+              "method_argument": "approx",
+              "resolved_method": "approx"
+            },
+            "exato": {
+              "statistic": 42.0,
+              "pvalue": 0.009016036987304688,
+              "method_argument": "exact",
+              "resolved_method": "exact"
+            },
+            "_params": {
+              "principal_aproximado": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "auto"
+              },
+              "aproximado_com_continuidade": {
+                "zero_method": "wilcox",
+                "correction": true,
+                "alternative": "two-sided",
+                "method": "approx"
+              },
+              "exato": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "exact"
+              }
+            },
+            "_n_nonzero_diffs": 21
+          },
+          "effect_size": {
+            "rank_biserial_correlation": 0.6363636363636364,
+            "cohens_dz": 0.3211275092532382
+          },
+          "bootstrap_paired_95ci": {
+            "low": 0.020068072073394488,
+            "high": 0.1303349192157863,
+            "n_boot": 10000,
+            "method": "percentil 2.5/97.5 da média de (a-b) em reamostras pareadas com reposição"
+          },
+          "bootstrap_cluster_document_95ci": {
+            "low": 0.01919619327221567,
+            "high": 0.13035435186130798,
+            "n_clusters": 54,
+            "n_boot": 10000,
+            "cluster_unit": "document_hash (context_sha256) quando mapeado, senão (benchmark, dataset_id)"
+          },
+          "raw_token_ratio_b_over_a": null,
+          "holm_family_mckp_vs_uniform_and_raw": {
+            "adjusted_p_approx": 0.021244870859492223,
+            "adjusted_p_exact": 0.018032073974609375,
+            "family_size": 2,
+            "significant_holm_approx_alpha_0_05": true,
+            "significant_holm_exact_alpha_0_05": true
+          }
+        },
+        "mckp__vs__raw": {
+          "n_pairs": 58,
+          "mean_a": 0.415855470789014,
+          "mean_b": 0.30649284227436163,
+          "mean_delta": 0.10936262851465241,
+          "median_delta": 0.0,
+          "wins": 21,
+          "ties": 24,
+          "losses": 13,
+          "wilcoxon": {
+            "principal_aproximado": {
+              "statistic": 162.5,
+              "pvalue": 0.020906116372672045,
+              "method_argument": "auto",
+              "resolved_method": "approx"
+            },
+            "aproximado_com_continuidade": {
+              "statistic": 162.5,
+              "pvalue": 0.021384774392089367,
+              "method_argument": "approx",
+              "resolved_method": "approx"
+            },
+            "exato": {
+              "statistic": 162.5,
+              "pvalue": 0.02058481192216277,
+              "method_argument": "exact",
+              "resolved_method": "exact"
+            },
+            "_params": {
+              "principal_aproximado": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "auto"
+              },
+              "aproximado_com_continuidade": {
+                "zero_method": "wilcox",
+                "correction": true,
+                "alternative": "two-sided",
+                "method": "approx"
+              },
+              "exato": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "exact"
+              }
+            },
+            "_n_nonzero_diffs": 34
+          },
+          "effect_size": {
+            "rank_biserial_correlation": 0.453781512605042,
+            "cohens_dz": 0.3127350602391261
+          },
+          "bootstrap_paired_95ci": {
+            "low": 0.020463394058092457,
+            "high": 0.2042873856889701,
+            "n_boot": 10000,
+            "method": "percentil 2.5/97.5 da média de (a-b) em reamostras pareadas com reposição"
+          },
+          "bootstrap_cluster_document_95ci": {
+            "low": 0.01946284960396096,
+            "high": 0.20480734102240444,
+            "n_clusters": 54,
+            "n_boot": 10000,
+            "cluster_unit": "document_hash (context_sha256) quando mapeado, senão (benchmark, dataset_id)"
+          },
+          "raw_token_ratio_b_over_a": null,
+          "holm_family_mckp_vs_uniform_and_raw": {
+            "adjusted_p_approx": 0.021244870859492223,
+            "adjusted_p_exact": 0.02058481192216277,
+            "family_size": 2,
+            "significant_holm_approx_alpha_0_05": true,
+            "significant_holm_exact_alpha_0_05": true
+          }
+        }
+      },
+      "raw_vs_mckp_token_fairness": {
+        "n_comparable_cases": 57,
+        "raw_fewer_context_tokens_cases": 57,
+        "median_ratio_raw_over_mckp_context_tokens": 0.6825141015310233
+      },
+      "analysis_excluding_error_cases": {
+        "mckp__vs__mckp_uniform_control": {
+          "n_pairs": 57,
+          "mean_delta": 0.0706619751359549,
+          "p_approx": 0.009989902455487807
+        },
+        "mckp__vs__raw": {
+          "n_pairs": 57,
+          "mean_delta": 0.11334525460830473,
+          "p_approx": 0.015776892360498927
+        }
+      }
+    },
+    "antigos_115_excl_13_uniforme_vazio_102": {
+      "slice": "antigos_115_excl_13_uniforme_vazio_102",
+      "n_cases_in_slice": 102,
+      "n_complete_cases_all_3_strategies": 102,
+      "means_all": {
+        "mckp_uniform_control": {
+          "mean": 0.3323597179164335,
+          "std": 0.37734413912668563,
+          "n": 102
+        },
+        "mckp": {
+          "mean": 0.3921884913806229,
+          "std": 0.40654373220404705,
+          "n": 102
+        },
+        "raw": {
+          "mean": 0.2881242998107462,
+          "std": 0.38367528528408784,
+          "n": 102
+        }
+      },
+      "tokens": {
+        "mckp_uniform_control": {
+          "cost_compressed_tokens_mean": 1078.5,
+          "cost_compressed_tokens_median": 1106.5,
+          "ollama_prompt_eval_tokens_median": 1182.5,
+          "ollama_prompt_eval_tokens_mean": 1156.0294117647059
+        },
+        "mckp": {
+          "cost_compressed_tokens_mean": 1230.851485148515,
+          "cost_compressed_tokens_median": 1236.0,
+          "ollama_prompt_eval_tokens_median": 1312.0,
+          "ollama_prompt_eval_tokens_mean": 1309.2673267326732
+        },
+        "raw": {
+          "cost_compressed_tokens_mean": 876.6274509803922,
+          "cost_compressed_tokens_median": 857.0,
+          "ollama_prompt_eval_tokens_median": 932.5,
+          "ollama_prompt_eval_tokens_mean": 951.8137254901961
+        }
+      },
+      "uniform_empty_context_count": 0,
+      "errors_by_strategy": {
+        "mckp_uniform_control": 0,
+        "mckp": 1,
+        "raw": 0
+      },
+      "budget_overflows_by_strategy": {
+        "mckp_uniform_control": 0,
+        "mckp": 1,
+        "raw": 0
+      },
+      "strategies_missing": [],
+      "pairs": {
+        "mckp__vs__mckp_uniform_control": {
+          "n_pairs": 102,
+          "mean_a": 0.3921884913806229,
+          "mean_b": 0.3323597179164335,
+          "mean_delta": 0.05982877346418936,
+          "median_delta": 0.0,
+          "wins": 28,
+          "ties": 58,
+          "losses": 16,
+          "wilcoxon": {
+            "principal_aproximado": {
+              "statistic": 331.5,
+              "pvalue": 0.05619877058515226,
+              "method_argument": "auto",
+              "resolved_method": "approx"
+            },
+            "aproximado_com_continuidade": {
+              "statistic": 331.5,
+              "pvalue": 0.05695556552703951,
+              "method_argument": "approx",
+              "resolved_method": "approx"
+            },
+            "exato": {
+              "statistic": 331.5,
+              "pvalue": 0.057381603723797525,
+              "method_argument": "exact",
+              "resolved_method": "exact"
+            },
+            "_params": {
+              "principal_aproximado": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "auto"
+              },
+              "aproximado_com_continuidade": {
+                "zero_method": "wilcox",
+                "correction": true,
+                "alternative": "two-sided",
+                "method": "approx"
+              },
+              "exato": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "exact"
+              }
+            },
+            "_n_nonzero_diffs": 44
+          },
+          "effect_size": {
+            "rank_biserial_correlation": 0.3303030303030303,
+            "cohens_dz": 0.18444988083226574
+          },
+          "bootstrap_paired_95ci": {
+            "low": -0.0020481413297369507,
+            "high": 0.12329196768364623,
+            "n_boot": 10000,
+            "method": "percentil 2.5/97.5 da média de (a-b) em reamostras pareadas com reposição"
+          },
+          "bootstrap_cluster_document_95ci": {
+            "low": -0.0051989709800090225,
+            "high": 0.12848160479960946,
+            "n_clusters": 93,
+            "n_boot": 10000,
+            "cluster_unit": "document_hash (context_sha256) quando mapeado, senão (benchmark, dataset_id)"
+          },
+          "raw_token_ratio_b_over_a": null,
+          "holm_family_mckp_vs_uniform_and_raw": {
+            "adjusted_p_approx": 0.05619877058515226,
+            "adjusted_p_exact": 0.057381603723797525,
+            "family_size": 2,
+            "significant_holm_approx_alpha_0_05": false,
+            "significant_holm_exact_alpha_0_05": false
+          }
+        },
+        "mckp__vs__raw": {
+          "n_pairs": 102,
+          "mean_a": 0.3921884913806229,
+          "mean_b": 0.2881242998107462,
+          "mean_delta": 0.10406419156987665,
+          "median_delta": 0.0,
+          "wins": 35,
+          "ties": 48,
+          "losses": 19,
+          "wilcoxon": {
+            "principal_aproximado": {
+              "statistic": 425.0,
+              "pvalue": 0.006207796881235467,
+              "method_argument": "auto",
+              "resolved_method": "approx"
+            },
+            "aproximado_com_continuidade": {
+              "statistic": 425.0,
+              "pvalue": 0.006289592468221658,
+              "method_argument": "approx",
+              "resolved_method": "approx"
+            },
+            "exato": {
+              "statistic": 425.0,
+              "pvalue": 0.00567890103201929,
+              "method_argument": "exact",
+              "resolved_method": "exact"
+            },
+            "_params": {
+              "principal_aproximado": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "auto"
+              },
+              "aproximado_com_continuidade": {
+                "zero_method": "wilcox",
+                "correction": true,
+                "alternative": "two-sided",
+                "method": "approx"
+              },
+              "exato": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "exact"
+              }
+            },
+            "_n_nonzero_diffs": 54
+          },
+          "effect_size": {
+            "rank_biserial_correlation": 0.4276094276094276,
+            "cohens_dz": 0.270384241358819
+          },
+          "bootstrap_paired_95ci": {
+            "low": 0.029314025968271595,
+            "high": 0.17906815987212701,
+            "n_boot": 10000,
+            "method": "percentil 2.5/97.5 da média de (a-b) em reamostras pareadas com reposição"
+          },
+          "bootstrap_cluster_document_95ci": {
+            "low": 0.027099640677100176,
+            "high": 0.18243135253292042,
+            "n_clusters": 93,
+            "n_boot": 10000,
+            "cluster_unit": "document_hash (context_sha256) quando mapeado, senão (benchmark, dataset_id)"
+          },
+          "raw_token_ratio_b_over_a": null,
+          "holm_family_mckp_vs_uniform_and_raw": {
+            "adjusted_p_approx": 0.012415593762470934,
+            "adjusted_p_exact": 0.01135780206403858,
+            "family_size": 2,
+            "significant_holm_approx_alpha_0_05": true,
+            "significant_holm_exact_alpha_0_05": true
+          }
+        }
+      },
+      "raw_vs_mckp_token_fairness": {
+        "n_comparable_cases": 101,
+        "raw_fewer_context_tokens_cases": 99,
+        "median_ratio_raw_over_mckp_context_tokens": 0.7010560519902518
+      },
+      "analysis_excluding_error_cases": {
+        "mckp__vs__mckp_uniform_control": {
+          "n_pairs": 101,
+          "mean_delta": 0.060518206088276655,
+          "p_approx": 0.055441624090766965
+        },
+        "mckp__vs__raw": {
+          "n_pairs": 101,
+          "mean_delta": 0.10625935246486089,
+          "p_approx": 0.005031765901057137
+        }
+      }
+    },
+    "antigos_115_excl_casos_com_falha": {
+      "slice": "antigos_115_excl_casos_com_falha",
+      "n_cases_in_slice": 114,
+      "n_complete_cases_all_3_strategies": 114,
+      "means_all": {
+        "mckp_uniform_control": {
+          "mean": 0.32818960156697247,
+          "std": 0.3835111870447834,
+          "n": 114
+        },
+        "mckp": {
+          "mean": 0.3796231196897637,
+          "std": 0.40229202108927326,
+          "n": 114
+        },
+        "raw": {
+          "mean": 0.29580712205288984,
+          "std": 0.3861125911465541,
+          "n": 114
+        }
+      },
+      "tokens": {
+        "mckp_uniform_control": {
+          "cost_compressed_tokens_mean": 954.719298245614,
+          "cost_compressed_tokens_median": 1097.0,
+          "ollama_prompt_eval_tokens_median": 1172.0,
+          "ollama_prompt_eval_tokens_mean": 1030.2543859649122
+        },
+        "mckp": {
+          "cost_compressed_tokens_mean": 1232.061403508772,
+          "cost_compressed_tokens_median": 1238.0,
+          "ollama_prompt_eval_tokens_median": 1314.0,
+          "ollama_prompt_eval_tokens_mean": 1310.4298245614036
+        },
+        "raw": {
+          "cost_compressed_tokens_mean": 882.6491228070175,
+          "cost_compressed_tokens_median": 872.0,
+          "ollama_prompt_eval_tokens_median": 941.5,
+          "ollama_prompt_eval_tokens_mean": 957.1666666666666
+        }
+      },
+      "uniform_empty_context_count": 13,
+      "errors_by_strategy": {
+        "mckp_uniform_control": 0,
+        "mckp": 0,
+        "raw": 0
+      },
+      "budget_overflows_by_strategy": {
+        "mckp_uniform_control": 0,
+        "mckp": 0,
+        "raw": 0
+      },
+      "strategies_missing": [],
+      "pairs": {
+        "mckp__vs__mckp_uniform_control": {
+          "n_pairs": 114,
+          "mean_a": 0.3796231196897637,
+          "mean_b": 0.32818960156697247,
+          "mean_delta": 0.051433518122791164,
+          "median_delta": 0.0,
+          "wins": 32,
+          "ties": 65,
+          "losses": 17,
+          "wilcoxon": {
+            "principal_aproximado": {
+              "statistic": 417.5,
+              "pvalue": 0.05228363779790302,
+              "method_argument": "auto",
+              "resolved_method": "approx"
+            },
+            "aproximado_com_continuidade": {
+              "statistic": 417.5,
+              "pvalue": 0.05289041525912824,
+              "method_argument": "approx",
+              "resolved_method": "approx"
+            },
+            "exato": {
+              "statistic": 417.5,
+              "pvalue": 0.053089493282996614,
+              "method_argument": "exact",
+              "resolved_method": "exact"
+            },
+            "_params": {
+              "principal_aproximado": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "auto"
+              },
+              "aproximado_com_continuidade": {
+                "zero_method": "wilcox",
+                "correction": true,
+                "alternative": "two-sided",
+                "method": "approx"
+              },
+              "exato": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "exact"
+              }
+            },
+            "_n_nonzero_diffs": 49
+          },
+          "effect_size": {
+            "rank_biserial_correlation": 0.3183673469387755,
+            "cohens_dz": 0.16054960773887356
+          },
+          "bootstrap_paired_95ci": {
+            "low": -0.007107229609272144,
+            "high": 0.11021514588296218,
+            "n_boot": 10000,
+            "method": "percentil 2.5/97.5 da média de (a-b) em reamostras pareadas com reposição"
+          },
+          "bootstrap_cluster_document_95ci": {
+            "low": -0.009670578827392048,
+            "high": 0.11534965120491203,
+            "n_clusters": 102,
+            "n_boot": 10000,
+            "cluster_unit": "document_hash (context_sha256) quando mapeado, senão (benchmark, dataset_id)"
+          },
+          "raw_token_ratio_b_over_a": null,
+          "holm_family_mckp_vs_uniform_and_raw": {
+            "adjusted_p_approx": 0.05228363779790302,
+            "adjusted_p_exact": 0.053089493282996614,
+            "family_size": 2,
+            "significant_holm_approx_alpha_0_05": false,
+            "significant_holm_exact_alpha_0_05": false
+          }
+        },
+        "mckp__vs__raw": {
+          "n_pairs": 114,
+          "mean_a": 0.3796231196897637,
+          "mean_b": 0.29580712205288984,
+          "mean_delta": 0.08381599763687375,
+          "median_delta": 0.0,
+          "wins": 37,
+          "ties": 57,
+          "losses": 20,
+          "wilcoxon": {
+            "principal_aproximado": {
+              "statistic": 513.5,
+              "pvalue": 0.012783311593633712,
+              "method_argument": "auto",
+              "resolved_method": "approx"
+            },
+            "aproximado_com_continuidade": {
+              "statistic": 513.5,
+              "pvalue": 0.012927061784239708,
+              "method_argument": "approx",
+              "resolved_method": "approx"
+            },
+            "exato": {
+              "statistic": 513.5,
+              "pvalue": 0.012398621712409241,
+              "method_argument": "exact",
+              "resolved_method": "exact"
+            },
+            "_params": {
+              "principal_aproximado": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "auto"
+              },
+              "aproximado_com_continuidade": {
+                "zero_method": "wilcox",
+                "correction": true,
+                "alternative": "two-sided",
+                "method": "approx"
+              },
+              "exato": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "exact"
+              }
+            },
+            "_n_nonzero_diffs": 57
+          },
+          "effect_size": {
+            "rank_biserial_correlation": 0.37870538415003024,
+            "cohens_dz": 0.21888788359348207
+          },
+          "bootstrap_paired_95ci": {
+            "low": 0.015708917607321467,
+            "high": 0.15491317399704535,
+            "n_boot": 10000,
+            "method": "percentil 2.5/97.5 da média de (a-b) em reamostras pareadas com reposição"
+          },
+          "bootstrap_cluster_document_95ci": {
+            "low": 0.009969645522001296,
+            "high": 0.1576399527748693,
+            "n_clusters": 102,
+            "n_boot": 10000,
+            "cluster_unit": "document_hash (context_sha256) quando mapeado, senão (benchmark, dataset_id)"
+          },
+          "raw_token_ratio_b_over_a": null,
+          "holm_family_mckp_vs_uniform_and_raw": {
+            "adjusted_p_approx": 0.025566623187267424,
+            "adjusted_p_exact": 0.024797243424818483,
+            "family_size": 2,
+            "significant_holm_approx_alpha_0_05": true,
+            "significant_holm_exact_alpha_0_05": true
+          }
+        }
+      },
+      "raw_vs_mckp_token_fairness": {
+        "n_comparable_cases": 114,
+        "raw_fewer_context_tokens_cases": 112,
+        "median_ratio_raw_over_mckp_context_tokens": 0.7139976958525346
+      },
+      "analysis_excluding_error_cases": {
+        "mckp__vs__mckp_uniform_control": {
+          "n_pairs": 114,
+          "mean_delta": 0.051433518122791164,
+          "p_approx": 0.05228363779790302
+        },
+        "mckp__vs__raw": {
+          "n_pairs": 114,
+          "mean_delta": 0.08381599763687375,
+          "p_approx": 0.012783311593633712
+        }
+      }
+    },
+    "novos": {
+      "slice": "novos",
+      "status": "not_measured_sem_csv_de_casos_novos_fornecidos",
+      "n_cases_in_slice": 0,
+      "pairs": {},
+      "note": "Não medido nesta máquina; exige execução no Mac com casos congelados."
+    },
+    "somado_antigos_115_mais_novos": {
+      "slice": "somado_antigos_115_mais_novos",
+      "n_cases_in_slice": 115,
+      "n_complete_cases_all_3_strategies": 115,
+      "means_all": {
+        "mckp_uniform_control": {
+          "mean": 0.3254210304365521,
+          "std": 0.3829779644653475,
+          "n": 115
+        },
+        "mckp": {
+          "mean": 0.3763220490837657,
+          "std": 0.4020850578438537,
+          "n": 115
+        },
+        "raw": {
+          "mean": 0.29425790411176506,
+          "std": 0.38477421532837874,
+          "n": 115
+        }
+      },
+      "tokens": {
+        "mckp_uniform_control": {
+          "cost_compressed_tokens_mean": 956.5826086956522,
+          "cost_compressed_tokens_median": 1097.0,
+          "ollama_prompt_eval_tokens_median": 1173.0,
+          "ollama_prompt_eval_tokens_mean": 1031.982608695652
+        },
+        "mckp": {
+          "cost_compressed_tokens_mean": 1232.061403508772,
+          "cost_compressed_tokens_median": 1238.0,
+          "ollama_prompt_eval_tokens_median": 1314.0,
+          "ollama_prompt_eval_tokens_mean": 1310.4298245614036
+        },
+        "raw": {
+          "cost_compressed_tokens_mean": 882.0695652173913,
+          "cost_compressed_tokens_median": 872.0,
+          "ollama_prompt_eval_tokens_median": 941.0,
+          "ollama_prompt_eval_tokens_mean": 956.6782608695652
+        }
+      },
+      "uniform_empty_context_count": 13,
+      "errors_by_strategy": {
+        "mckp_uniform_control": 0,
+        "mckp": 1,
+        "raw": 0
+      },
+      "budget_overflows_by_strategy": {
+        "mckp_uniform_control": 0,
+        "mckp": 1,
+        "raw": 0
+      },
+      "strategies_missing": [],
+      "pairs": {
+        "mckp__vs__mckp_uniform_control": {
+          "n_pairs": 115,
+          "mean_a": 0.3763220490837657,
+          "mean_b": 0.3254210304365521,
+          "mean_delta": 0.050901018647213615,
+          "median_delta": 0.0,
+          "wins": 32,
+          "ties": 65,
+          "losses": 18,
+          "wilcoxon": {
+            "principal_aproximado": {
+              "statistic": 436.5,
+              "pvalue": 0.05222001483242309,
+              "method_argument": "auto",
+              "resolved_method": "approx"
+            },
+            "aproximado_com_continuidade": {
+              "statistic": 436.5,
+              "pvalue": 0.052808156094777285,
+              "method_argument": "approx",
+              "resolved_method": "approx"
+            },
+            "exato": {
+              "statistic": 436.5,
+              "pvalue": 0.052989788310034314,
+              "method_argument": "exact",
+              "resolved_method": "exact"
+            },
+            "_params": {
+              "principal_aproximado": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "auto"
+              },
+              "aproximado_com_continuidade": {
+                "zero_method": "wilcox",
+                "correction": true,
+                "alternative": "two-sided",
+                "method": "approx"
+              },
+              "exato": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "exact"
+              }
+            },
+            "_n_nonzero_diffs": 50
+          },
+          "effect_size": {
+            "rank_biserial_correlation": 0.31529411764705884,
+            "cohens_dz": 0.15956333340235884
+          },
+          "bootstrap_paired_95ci": {
+            "low": -0.0057745865688390964,
+            "high": 0.11011938291868603,
+            "n_boot": 10000,
+            "method": "percentil 2.5/97.5 da média de (a-b) em reamostras pareadas com reposição"
+          },
+          "bootstrap_cluster_document_95ci": {
+            "low": -0.009541859121310113,
+            "high": 0.11389401642239269,
+            "n_clusters": 103,
+            "n_boot": 10000,
+            "cluster_unit": "document_hash (context_sha256) quando mapeado, senão (benchmark, dataset_id)"
+          },
+          "raw_token_ratio_b_over_a": null,
+          "holm_family_mckp_vs_uniform_and_raw": {
+            "adjusted_p_approx": 0.05222001483242309,
+            "adjusted_p_exact": 0.052989788310034314,
+            "family_size": 2,
+            "significant_holm_approx_alpha_0_05": false,
+            "significant_holm_exact_alpha_0_05": false
+          }
+        },
+        "mckp__vs__raw": {
+          "n_pairs": 115,
+          "mean_a": 0.3763220490837657,
+          "mean_b": 0.29425790411176506,
+          "mean_delta": 0.0820641449720007,
+          "median_delta": 0.0,
+          "wins": 37,
+          "ties": 57,
+          "losses": 21,
+          "wilcoxon": {
+            "principal_aproximado": {
+              "statistic": 542.5,
+              "pvalue": 0.015264684420971323,
+              "method_argument": "auto",
+              "resolved_method": "approx"
+            },
+            "aproximado_com_continuidade": {
+              "statistic": 542.5,
+              "pvalue": 0.015428460627288686,
+              "method_argument": "approx",
+              "resolved_method": "approx"
+            },
+            "exato": {
+              "statistic": 542.5,
+              "pvalue": 0.014922512398762411,
+              "method_argument": "exact",
+              "resolved_method": "exact"
+            },
+            "_params": {
+              "principal_aproximado": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "auto"
+              },
+              "aproximado_com_continuidade": {
+                "zero_method": "wilcox",
+                "correction": true,
+                "alternative": "two-sided",
+                "method": "approx"
+              },
+              "exato": {
+                "zero_method": "wilcox",
+                "correction": false,
+                "alternative": "two-sided",
+                "method": "exact"
+              }
+            },
+            "_n_nonzero_diffs": 58
+          },
+          "effect_size": {
+            "rank_biserial_correlation": 0.36586791350087666,
+            "cohens_dz": 0.2149981825936517
+          },
+          "bootstrap_paired_95ci": {
+            "low": 0.011258303453058048,
+            "high": 0.15057403496126143,
+            "n_boot": 10000,
+            "method": "percentil 2.5/97.5 da média de (a-b) em reamostras pareadas com reposição"
+          },
+          "bootstrap_cluster_document_95ci": {
+            "low": 0.008356795789158397,
+            "high": 0.15408669300661254,
+            "n_clusters": 103,
+            "n_boot": 10000,
+            "cluster_unit": "document_hash (context_sha256) quando mapeado, senão (benchmark, dataset_id)"
+          },
+          "raw_token_ratio_b_over_a": null,
+          "holm_family_mckp_vs_uniform_and_raw": {
+            "adjusted_p_approx": 0.030529368841942645,
+            "adjusted_p_exact": 0.029845024797524822,
+            "family_size": 2,
+            "significant_holm_approx_alpha_0_05": true,
+            "significant_holm_exact_alpha_0_05": true
+          }
+        }
+      },
+      "raw_vs_mckp_token_fairness": {
+        "n_comparable_cases": 114,
+        "raw_fewer_context_tokens_cases": 112,
+        "median_ratio_raw_over_mckp_context_tokens": 0.7139976958525346
+      },
+      "analysis_excluding_error_cases": {
+        "mckp__vs__mckp_uniform_control": {
+          "n_pairs": 114,
+          "mean_delta": 0.051433518122791164,
+          "p_approx": 0.05228363779790302
+        },
+        "mckp__vs__raw": {
+          "n_pairs": 114,
+          "mean_delta": 0.08381599763687375,
+          "p_approx": 0.012783311593633712
+        }
+      },
+      "note": "Sem CSV de casos novos (--new-csv): contém apenas os 115 antigos, que não são amostra independente do piloto."
+    }
+  },
+  "results_8192": {
+    "n20_v8_incomplete": {
+      "directory_relative_to_repo": "tests/ollama-local/benchmark_mckp_ctx8192_n20_v8",
+      "has_benchmark_results_csv": false,
+      "has_benchmark_results_json": false,
+      "manifest_num_ctx": 8192,
+      "manifest_examples_per_benchmark": 20,
+      "manifest_benchmarks": [
+        "longbench",
+        "zeroscrolls",
+        "naturalquestions",
+        "triviaqa",
+        "hotpotqa",
+        "musique",
+        "meeting_summarization"
+      ],
+      "last_log_lines": [
+        "     [1/20] longbench_0: score 0.48 | 22834ms",
+        "WARNING __main__: [ollama/llama3.1:8b-instruct-q8_0] Contexto truncado: 134214 -> 22308 chars (num_ctx=8192)",
+        "     [2/20] longbench_1: score 0.00 | 24775ms",
+        "WARNING __main__: [ollama/llama3.1:8b-instruct-q8_0] Contexto truncado: 33711 -> 22308 chars (num_ctx=8192)",
+        "     [3/20] longbench_2: score 0.40 | 21160ms",
+        "WARNING __main__: [ollama/llama3.1:8b-instruct-q8_0] Contexto truncado: 35668 -> 22308 chars (num_ctx=8192)",
+        "     [4/20] longbench_3: score 0.08 | 23936ms",
+        "     [5/20] longbench_4: score 0.20 | 17709ms"
+      ],
+      "completed_case_entries_in_log": [
+        {
+          "seq": 1,
+          "of": 20,
+          "test_case": "longbench_0",
+          "score": 0.48
+        },
+        {
+          "seq": 2,
+          "of": 20,
+          "test_case": "longbench_1",
+          "score": 0.0
+        },
+        {
+          "seq": 3,
+          "of": 20,
+          "test_case": "longbench_2",
+          "score": 0.4
+        },
+        {
+          "seq": 4,
+          "of": 20,
+          "test_case": "longbench_3",
+          "score": 0.08
+        },
+        {
+          "seq": 5,
+          "of": 20,
+          "test_case": "longbench_4",
+          "score": 0.2
+        }
+      ],
+      "conclusion": "INCOMPLETO: interrompido na 1ª estratégia (raw), após 5/20 casos de longbench; não existe benchmark_results.csv nem .json. Nenhuma análise pareada de 8.192 pode ser feita com esta pasta."
+    },
+    "thesis_source_v6": {
+      "csv_relative_to_repo": "tests/ollama-local/benchmark_mckp_v6/runs/llama3.1-8b-instruct-q8_0/ctx-8192/benchmark_results.csv",
+      "csv_sha256": "67a81365e3f51b5edb1259713a9075ae82a7e404e526b834b41f1fc6fc573382",
+      "binding_rule_audit": {
+        "regra_script_original": "original = max(cost_original_tokens não nulos entre as estratégias da chave (benchmark, test_case)); budget = primeiro mckp_budget_tokens não nulo na ordem de inserção (uniform_control 140/140 presentes; mckp 139/140; raw 0/140) ou 1250 se todos nulos; binding iff original > budget (estritamente >).",
+        "n_total_cases": 70,
+        "n_binding": 21,
+        "budget_min_max_usado": [
+          7367.0,
+          7400.0
+        ],
+        "budget_fonte_contagem": {
+          "csv_mckp_uniform_control_mckp_budget_tokens": 70
+        },
+        "mckp_budget_tokens_nao_nulos_por_estrategia": {
+          "mckp_uniform_control": 70,
+          "mckp": 70,
+          "raw": 0
+        },
+        "fallback_1250_efetivamente_usado_em_quantos_casos": 0,
+        "conjunto_identico_a_budget_fixo_1250": false,
+        "conjunto_identico_a_budget_fixo_1228": false,
+        "diferenca_simetrica_vs_fixo_1250": [
+          [
+            "hotpotqa",
+            "hotpotqa_1"
+          ],
+          [
+            "hotpotqa",
+            "hotpotqa_2"
+          ],
+          [
+            "hotpotqa",
+            "hotpotqa_4"
+          ],
+          [
+            "hotpotqa",
+            "hotpotqa_5"
+          ],
+          [
+            "hotpotqa",
+            "hotpotqa_6"
+          ],
+          [
+            "hotpotqa",
+            "hotpotqa_7"
+          ],
+          [
+            "hotpotqa",
+            "hotpotqa_8"
+          ],
+          [
+            "hotpotqa",
+            "hotpotqa_9"
+          ],
+          [
+            "longbench",
+            "longbench_4"
+          ],
+          [
+            "longbench",
+            "longbench_5"
+          ],
+          [
+            "longbench",
+            "longbench_6"
+          ],
+          [
+            "longbench",
+            "longbench_7"
+          ],
+          [
+            "longbench",
+            "longbench_8"
+          ],
+          [
+            "musique",
+            "musique_0"
+          ],
+          [
+            "musique",
+            "musique_1"
+          ],
+          [
+            "musique",
+            "musique_2"
+          ],
+          [
+            "musique",
+            "musique_3"
+          ],
+          [
+            "musique",
+            "musique_4"
+          ],
+          [
+            "musique",
+            "musique_5"
+          ],
+          [
+            "musique",
+            "musique_6"
+          ],
+          [
+            "musique",
+            "musique_7"
+          ],
+          [
+            "musique",
+            "musique_8"
+          ],
+          [
+            "musique",
+            "musique_9"
+          ],
+          [
+            "naturalquestions",
+            "naturalquestions_0"
+          ],
+          [
+            "naturalquestions",
+            "naturalquestions_5"
+          ],
+          [
+            "naturalquestions",
+            "naturalquestions_6"
+          ],
+          [
+            "naturalquestions",
+            "naturalquestions_8"
+          ],
+          [
+            "zeroscrolls",
+            "zeroscrolls_0"
+          ],
+          [
+            "zeroscrolls",
+            "zeroscrolls_1"
+          ],
+          [
+            "zeroscrolls",
+            "zeroscrolls_2"
+          ],
+          [
+            "zeroscrolls",
+            "zeroscrolls_3"
+          ],
+          [
+            "zeroscrolls",
+            "zeroscrolls_4"
+          ],
+          [
+            "zeroscrolls",
+            "zeroscrolls_5"
+          ],
+          [
+            "zeroscrolls",
+            "zeroscrolls_6"
+          ],
+          [
+            "zeroscrolls",
+            "zeroscrolls_7"
+          ],
+          [
+            "zeroscrolls",
+            "zeroscrolls_8"
+          ],
+          [
+            "zeroscrolls",
+            "zeroscrolls_9"
+          ]
+        ],
+        "casos_com_cost_original_tokens_ausente_ou_divergente": []
+      },
+      "todos_70": {
+        "slice": "8192_v6_todos_70",
+        "n_cases_in_slice": 70,
+        "n_complete_cases_all_3_strategies": 70,
+        "means_all": {
+          "mckp_uniform_control": {
+            "mean": 0.5012502930470638,
+            "std": 0.41956178781383185,
+            "n": 70
+          },
+          "mckp": {
+            "mean": 0.49396052601633544,
+            "std": 0.43024596316968694,
+            "n": 70
+          },
+          "raw": {
+            "mean": 0.5154046685271583,
+            "std": 0.4201719802678596,
+            "n": 70
+          }
+        },
+        "tokens": {
+          "mckp_uniform_control": {
+            "cost_compressed_tokens_mean": 3751.614285714286,
+            "cost_compressed_tokens_median": 2927.0,
+            "ollama_prompt_eval_tokens_median": 3003.5,
+            "ollama_prompt_eval_tokens_mean": 3873.0285714285715
+          },
+          "mckp": {
+            "cost_compressed_tokens_mean": 3938.1857142857143,
+            "cost_compressed_tokens_median": 2927.0,
+            "ollama_prompt_eval_tokens_median": 3003.5,
+            "ollama_prompt_eval_tokens_mean": 4072.342857142857
+          },
+          "raw": {
+            "cost_compressed_tokens_mean": 3147.9142857142856,
+            "cost_compressed_tokens_median": 2936.5,
+            "ollama_prompt_eval_tokens_median": 3013.5,
+            "ollama_prompt_eval_tokens_mean": 3261.3142857142857
+          }
+        },
+        "uniform_empty_context_count": 0,
+        "errors_by_strategy": {
+          "mckp_uniform_control": 0,
+          "mckp": 0,
+          "raw": 0
+        },
+        "budget_overflows_by_strategy": {
+          "mckp_uniform_control": 0,
+          "mckp": 6,
+          "raw": 0
+        },
+        "strategies_missing": [],
+        "pairs": {
+          "mckp__vs__mckp_uniform_control": {
+            "n_pairs": 70,
+            "mean_a": 0.49396052601633544,
+            "mean_b": 0.5012502930470638,
+            "mean_delta": -0.007289767030728313,
+            "median_delta": 0.0,
+            "wins": 4,
+            "ties": 56,
+            "losses": 10,
+            "wilcoxon": {
+              "principal_aproximado": {
+                "statistic": 31.0,
+                "pvalue": 0.1771140408635976,
+                "method_argument": "auto",
+                "resolved_method": "approx"
+              },
+              "aproximado_com_continuidade": {
+                "statistic": 31.0,
+                "pvalue": 0.18740119200172056,
+                "method_argument": "approx",
+                "resolved_method": "approx"
+              },
+              "exato": {
+                "statistic": 31.0,
+                "pvalue": 0.1937255859375,
+                "method_argument": "exact",
+                "resolved_method": "exact"
+              },
+              "_params": {
+                "principal_aproximado": {
+                  "zero_method": "wilcox",
+                  "correction": false,
+                  "alternative": "two-sided",
+                  "method": "auto"
+                },
+                "aproximado_com_continuidade": {
+                  "zero_method": "wilcox",
+                  "correction": true,
+                  "alternative": "two-sided",
+                  "method": "approx"
+                },
+                "exato": {
+                  "zero_method": "wilcox",
+                  "correction": false,
+                  "alternative": "two-sided",
+                  "method": "exact"
+                }
+              },
+              "_n_nonzero_diffs": 14
+            },
+            "effect_size": {
+              "rank_biserial_correlation": -0.4095238095238095,
+              "cohens_dz": -0.04790821684831862
+            },
+            "bootstrap_paired_95ci": {
+              "low": -0.03979551439369127,
+              "high": 0.032542049287694184,
+              "n_boot": 10000,
+              "method": "percentil 2.5/97.5 da média de (a-b) em reamostras pareadas com reposição"
+            },
+            "bootstrap_cluster_document_95ci": {
+              "low": -0.039905880727237907,
+              "high": 0.031440296308413496,
+              "n_clusters": 66,
+              "n_boot": 10000,
+              "cluster_unit": "document_hash (context_sha256) quando mapeado, senão (benchmark, dataset_id)"
+            },
+            "raw_token_ratio_b_over_a": null,
+            "holm_family_mckp_vs_uniform_and_raw": {
+              "adjusted_p_approx": 0.3542280817271952,
+              "adjusted_p_exact": 0.387451171875,
+              "family_size": 2,
+              "significant_holm_approx_alpha_0_05": false,
+              "significant_holm_exact_alpha_0_05": false
+            }
+          },
+          "mckp__vs__raw": {
+            "n_pairs": 70,
+            "mean_a": 0.49396052601633544,
+            "mean_b": 0.5154046685271583,
+            "mean_delta": -0.02144414251082281,
+            "median_delta": 0.0,
+            "wins": 8,
+            "ties": 50,
+            "losses": 12,
+            "wilcoxon": {
+              "principal_aproximado": {
+                "statistic": 88.5,
+                "pvalue": 0.537156263875874,
+                "method_argument": "auto",
+                "resolved_method": "approx"
+              },
+              "aproximado_com_continuidade": {
+                "statistic": 88.5,
+                "pvalue": 0.5495608012896436,
+                "method_argument": "approx",
+                "resolved_method": "approx"
+              },
+              "exato": {
+                "statistic": 88.5,
+                "pvalue": 0.5705966949462891,
+                "method_argument": "exact",
+                "resolved_method": "exact"
+              },
+              "_params": {
+                "principal_aproximado": {
+                  "zero_method": "wilcox",
+                  "correction": false,
+                  "alternative": "two-sided",
+                  "method": "auto"
+                },
+                "aproximado_com_continuidade": {
+                  "zero_method": "wilcox",
+                  "correction": true,
+                  "alternative": "two-sided",
+                  "method": "approx"
+                },
+                "exato": {
+                  "zero_method": "wilcox",
+                  "correction": false,
+                  "alternative": "two-sided",
+                  "method": "exact"
+                }
+              },
+              "_n_nonzero_diffs": 20
+            },
+            "effect_size": {
+              "rank_biserial_correlation": -0.15714285714285714,
+              "cohens_dz": -0.07112854329291286
+            },
+            "bootstrap_paired_95ci": {
+              "low": -0.09210229497896524,
+              "high": 0.05048279018528621,
+              "n_boot": 10000,
+              "method": "percentil 2.5/97.5 da média de (a-b) em reamostras pareadas com reposição"
+            },
+            "bootstrap_cluster_document_95ci": {
+              "low": -0.10630144167628112,
+              "high": 0.052687790436072225,
+              "n_clusters": 66,
+              "n_boot": 10000,
+              "cluster_unit": "document_hash (context_sha256) quando mapeado, senão (benchmark, dataset_id)"
+            },
+            "raw_token_ratio_b_over_a": null,
+            "holm_family_mckp_vs_uniform_and_raw": {
+              "adjusted_p_approx": 0.537156263875874,
+              "adjusted_p_exact": 0.5705966949462891,
+              "family_size": 2,
+              "significant_holm_approx_alpha_0_05": false,
+              "significant_holm_exact_alpha_0_05": false
+            }
+          }
+        },
+        "raw_vs_mckp_token_fairness": {
+          "n_comparable_cases": 70,
+          "raw_fewer_context_tokens_cases": 62,
+          "median_ratio_raw_over_mckp_context_tokens": 0.9971781112066698
+        },
+        "analysis_excluding_error_cases": {
+          "mckp__vs__mckp_uniform_control": {
+            "n_pairs": 70,
+            "mean_delta": -0.007289767030728313,
+            "p_approx": 0.1771140408635976
+          },
+          "mckp__vs__raw": {
+            "n_pairs": 70,
+            "mean_delta": -0.02144414251082281,
+            "p_approx": 0.537156263875874
+          }
+        }
+      },
+      "binding_21": {
+        "slice": "8192_v6_binding_21",
+        "n_cases_in_slice": 21,
+        "n_complete_cases_all_3_strategies": 21,
+        "means_all": {
+          "mckp_uniform_control": {
+            "mean": 0.318823632540694,
+            "std": 0.34218243533301407,
+            "n": 21
+          },
+          "mckp": {
+            "mean": 0.29452440910493294,
+            "std": 0.37238442436155245,
+            "n": 21
+          },
+          "raw": {
+            "mean": 0.238987814197616,
+            "std": 0.3151209948250608,
+            "n": 21
+          }
+        },
+        "tokens": {
+          "mckp_uniform_control": {
+            "cost_compressed_tokens_mean": 6743.428571428572,
+            "cost_compressed_tokens_median": 6855.0,
+            "ollama_prompt_eval_tokens_median": 7074.0,
+            "ollama_prompt_eval_tokens_mean": 6938.809523809524
+          },
+          "mckp": {
+            "cost_compressed_tokens_mean": 7365.333333333333,
+            "cost_compressed_tokens_median": 7367.0,
+            "ollama_prompt_eval_tokens_median": 7604.0,
+            "ollama_prompt_eval_tokens_mean": 7603.190476190476
+          },
+          "raw": {
+            "cost_compressed_tokens_mean": 5002.285714285715,
+            "cost_compressed_tokens_median": 5123.0,
+            "ollama_prompt_eval_tokens_median": 5252.0,
+            "ollama_prompt_eval_tokens_mean": 5179.809523809524
+          }
+        },
+        "uniform_empty_context_count": 0,
+        "errors_by_strategy": {
+          "mckp_uniform_control": 0,
+          "mckp": 0,
+          "raw": 0
+        },
+        "budget_overflows_by_strategy": {
+          "mckp_uniform_control": 0,
+          "mckp": 6,
+          "raw": 0
+        },
+        "strategies_missing": [],
+        "pairs": {
+          "mckp__vs__mckp_uniform_control": {
+            "n_pairs": 21,
+            "mean_a": 0.29452440910493294,
+            "mean_b": 0.318823632540694,
+            "mean_delta": -0.024299223435761044,
+            "median_delta": 0.0,
+            "wins": 4,
+            "ties": 7,
+            "losses": 10,
+            "wilcoxon": {
+              "principal_aproximado": {
+                "statistic": 31.0,
+                "pvalue": 0.1771140408635976,
+                "method_argument": "auto",
+                "resolved_method": "approx"
+              },
+              "aproximado_com_continuidade": {
+                "statistic": 31.0,
+                "pvalue": 0.18740119200172056,
+                "method_argument": "approx",
+                "resolved_method": "approx"
+              },
+              "exato": {
+                "statistic": 31.0,
+                "pvalue": 0.1937255859375,
+                "method_argument": "exact",
+                "resolved_method": "exact"
+              },
+              "_params": {
+                "principal_aproximado": {
+                  "zero_method": "wilcox",
+                  "correction": false,
+                  "alternative": "two-sided",
+                  "method": "auto"
+                },
+                "aproximado_com_continuidade": {
+                  "zero_method": "wilcox",
+                  "correction": true,
+                  "alternative": "two-sided",
+                  "method": "approx"
+                },
+                "exato": {
+                  "zero_method": "wilcox",
+                  "correction": false,
+                  "alternative": "two-sided",
+                  "method": "exact"
+                }
+              },
+              "_n_nonzero_diffs": 14
+            },
+            "effect_size": {
+              "rank_biserial_correlation": -0.4095238095238095,
+              "cohens_dz": -0.08621090384938783
+            },
+            "bootstrap_paired_95ci": {
+              "low": -0.12756217989186633,
+              "high": 0.10442153845597148,
+              "n_boot": 10000,
+              "method": "percentil 2.5/97.5 da média de (a-b) em reamostras pareadas com reposição"
+            },
+            "bootstrap_cluster_document_95ci": {
+              "low": -0.12723801674338223,
+              "high": 0.10900250733256955,
+              "n_clusters": 21,
+              "n_boot": 10000,
+              "cluster_unit": "document_hash (context_sha256) quando mapeado, senão (benchmark, dataset_id)"
+            },
+            "raw_token_ratio_b_over_a": null,
+            "holm_family_mckp_vs_uniform_and_raw": {
+              "adjusted_p_approx": 0.3542280817271952,
+              "adjusted_p_exact": 0.387451171875,
+              "family_size": 2,
+              "significant_holm_approx_alpha_0_05": false,
+              "significant_holm_exact_alpha_0_05": false
+            }
+          },
+          "mckp__vs__raw": {
+            "n_pairs": 21,
+            "mean_a": 0.29452440910493294,
+            "mean_b": 0.238987814197616,
+            "mean_delta": 0.05553659490731696,
+            "median_delta": 0.0,
+            "wins": 7,
+            "ties": 7,
+            "losses": 7,
+            "wilcoxon": {
+              "principal_aproximado": {
+                "statistic": 48.0,
+                "pvalue": 0.777511252565573,
+                "method_argument": "auto",
+                "resolved_method": "approx"
+              },
+              "aproximado_com_continuidade": {
+                "statistic": 48.0,
+                "pvalue": 0.8016843787266217,
+                "method_argument": "approx",
+                "resolved_method": "approx"
+              },
+              "exato": {
+                "statistic": 48.0,
+                "pvalue": 0.8077392578125,
+                "method_argument": "exact",
+                "resolved_method": "exact"
+              },
+              "_params": {
+                "principal_aproximado": {
+                  "zero_method": "wilcox",
+                  "correction": false,
+                  "alternative": "two-sided",
+                  "method": "auto"
+                },
+                "aproximado_com_continuidade": {
+                  "zero_method": "wilcox",
+                  "correction": true,
+                  "alternative": "two-sided",
+                  "method": "approx"
+                },
+                "exato": {
+                  "zero_method": "wilcox",
+                  "correction": false,
+                  "alternative": "two-sided",
+                  "method": "exact"
+                }
+              },
+              "_n_nonzero_diffs": 14
+            },
+            "effect_size": {
+              "rank_biserial_correlation": 0.08571428571428572,
+              "cohens_dz": 0.14433015945540292
+            },
+            "bootstrap_paired_95ci": {
+              "low": -0.09508586784686784,
+              "high": 0.23183420334827498,
+              "n_boot": 10000,
+              "method": "percentil 2.5/97.5 da média de (a-b) em reamostras pareadas com reposição"
+            },
+            "bootstrap_cluster_document_95ci": {
+              "low": -0.09480811397830417,
+              "high": 0.2252074714597015,
+              "n_clusters": 21,
+              "n_boot": 10000,
+              "cluster_unit": "document_hash (context_sha256) quando mapeado, senão (benchmark, dataset_id)"
+            },
+            "raw_token_ratio_b_over_a": null,
+            "holm_family_mckp_vs_uniform_and_raw": {
+              "adjusted_p_approx": 0.777511252565573,
+              "adjusted_p_exact": 0.8077392578125,
+              "family_size": 2,
+              "significant_holm_approx_alpha_0_05": false,
+              "significant_holm_exact_alpha_0_05": false
+            }
+          }
+        },
+        "raw_vs_mckp_token_fairness": {
+          "n_comparable_cases": 21,
+          "raw_fewer_context_tokens_cases": 21,
+          "median_ratio_raw_over_mckp_context_tokens": 0.695398398262522
+        },
+        "analysis_excluding_error_cases": {
+          "mckp__vs__mckp_uniform_control": {
+            "n_pairs": 21,
+            "mean_delta": -0.024299223435761044,
+            "p_approx": 0.1771140408635976
+          },
+          "mckp__vs__raw": {
+            "n_pairs": 21,
+            "mean_delta": 0.05553659490731696,
+            "p_approx": 0.777511252565573
+          }
+        }
+      },
+      "conclusion": "Origem real de Results.tex (0,515/0,501/0,494 no agregado; 0,239/0,319/0,295 nos 21 binding). Uniforme supera MCKP nos binding (0,3188 vs 0,2945, p aprox 0,177, IC95 bootstrap cruza 0); sem vantagem do MCKP em 8.192."
+    },
+    "other_ctx_8192_csv_inventory": [
+      {
+        "path_relative_to_repo": "tests/ollama-local/benchmark_calibration_ampla/runs/llama3.1-8b-instruct-q8_0/ctx-8192/benchmark_results.csv",
+        "rows": 740,
+        "n_distinct_cases": 49,
+        "base_strategies": [
+          "parallel_window_llama3.1-8b-instruct-q8",
+          "raw",
+          "rig_llama3.1-8b-instruct-q8",
+          "rsaw_llama3.1-8b-instruct-q8",
+          "sliding_window_llama3.1-8b-instruct-q8"
+        ],
+        "has_all_3_mckp_strategies": false,
+        "n_binding_if_cost_column": 16,
+        "is_thesis_8192_source": false
+      },
+      {
+        "path_relative_to_repo": "tests/ollama-local/benchmark_compressor_downstream_v6/runs/llama3.1-8b-instruct-q8_0/ctx-8192/benchmark_results.csv",
+        "rows": 210,
+        "n_distinct_cases": 70,
+        "base_strategies": [
+          "cpc_llama3.1-8b-instruct-q8",
+          "llmlingua2_llama3.1-8b-instruct-q8",
+          "raw"
+        ],
+        "has_all_3_mckp_strategies": false,
+        "n_binding_if_cost_column": 58,
+        "is_thesis_8192_source": false
+      },
+      {
+        "path_relative_to_repo": "tests/ollama-local/benchmark_matrix_artigo/runs/deepseek-r1-32b/ctx-8192/benchmark_results.csv",
+        "rows": 110,
+        "n_distinct_cases": 22,
+        "base_strategies": [
+          "parallel_window_deepseek-r1-32b",
+          "raw",
+          "rig_deepseek-r1-32b",
+          "semantic_compression_deepseek-r1-32b",
+          "sliding_window_deepseek-r1-32b"
+        ],
+        "has_all_3_mckp_strategies": false,
+        "n_binding_if_cost_column": 11,
+        "is_thesis_8192_source": false
+      },
+      {
+        "path_relative_to_repo": "tests/ollama-local/benchmark_matrix_artigo/runs/gemma4-26b-mlx/ctx-8192/benchmark_results.csv",
+        "rows": 110,
+        "n_distinct_cases": 22,
+        "base_strategies": [
+          "parallel_window_gemma4-26b-mlx",
+          "raw",
+          "rig_gemma4-26b-mlx",
+          "semantic_compression_gemma4-26b-mlx",
+          "sliding_window_gemma4-26b-mlx"
+        ],
+        "has_all_3_mckp_strategies": false,
+        "n_binding_if_cost_column": 11,
+        "is_thesis_8192_source": false
+      },
+      {
+        "path_relative_to_repo": "tests/ollama-local/benchmark_matrix_artigo/runs/gpt-oss-20b/ctx-8192/benchmark_results.csv",
+        "rows": 110,
+        "n_distinct_cases": 22,
+        "base_strategies": [
+          "parallel_window_gpt-oss-20b-ollama",
+          "raw",
+          "rig_gpt-oss-20b-ollama",
+          "semantic_compression_gpt-oss-20b-ollama",
+          "sliding_window_gpt-oss-20b-ollama"
+        ],
+        "has_all_3_mckp_strategies": false,
+        "n_binding_if_cost_column": 11,
+        "is_thesis_8192_source": false
+      },
+      {
+        "path_relative_to_repo": "tests/ollama-local/benchmark_matrix_artigo/runs/llama3.1-8b-instruct-q8_0/ctx-8192/benchmark_results.csv",
+        "rows": 110,
+        "n_distinct_cases": 22,
+        "base_strategies": [
+          "parallel_window_llama3.1-8b-instruct-q8",
+          "raw",
+          "rig_llama3.1-8b-instruct-q8",
+          "semantic_compression_llama3.1-8b-instruct-q8",
+          "sliding_window_llama3.1-8b-instruct-q8"
+        ],
+        "has_all_3_mckp_strategies": false,
+        "n_binding_if_cost_column": 11,
+        "is_thesis_8192_source": false
+      },
+      {
+        "path_relative_to_repo": "tests/ollama-local/benchmark_matrix_artigo/runs/qwen3-30b-a3b/ctx-8192/benchmark_results.csv",
+        "rows": 110,
+        "n_distinct_cases": 22,
+        "base_strategies": [
+          "parallel_window_qwen3:30b-a3b",
+          "raw",
+          "rig_qwen3:30b-a3b",
+          "semantic_compression_qwen3:30b-a3b",
+          "sliding_window_qwen3:30b-a3b"
+        ],
+        "has_all_3_mckp_strategies": false,
+        "n_binding_if_cost_column": 11,
+        "is_thesis_8192_source": false
+      },
+      {
+        "path_relative_to_repo": "tests/ollama-local/benchmark_matrix_compressores/runs/deepseek-r1-32b/ctx-8192/benchmark_results.csv",
+        "rows": 88,
+        "n_distinct_cases": 22,
+        "base_strategies": [
+          "cpc_deepseek-r1-32b",
+          "llmlingua2_deepseek-r1-32b",
+          "llmlingua_deepseek-r1-32b",
+          "selective_context_deepseek-r1-32b"
+        ],
+        "has_all_3_mckp_strategies": false,
+        "n_binding_if_cost_column": 11,
+        "is_thesis_8192_source": false
+      },
+      {
+        "path_relative_to_repo": "tests/ollama-local/benchmark_matrix_compressores/runs/gemma4-26b-mlx/ctx-8192/benchmark_results.csv",
+        "rows": 88,
+        "n_distinct_cases": 22,
+        "base_strategies": [
+          "cpc_gemma4-26b-mlx",
+          "llmlingua2_gemma4-26b-mlx",
+          "llmlingua_gemma4-26b-mlx",
+          "selective_context_gemma4-26b-mlx"
+        ],
+        "has_all_3_mckp_strategies": false,
+        "n_binding_if_cost_column": 11,
+        "is_thesis_8192_source": false
+      },
+      {
+        "path_relative_to_repo": "tests/ollama-local/benchmark_matrix_compressores/runs/gpt-oss-20b/ctx-8192/benchmark_results.csv",
+        "rows": 88,
+        "n_distinct_cases": 22,
+        "base_strategies": [
+          "cpc_gpt-oss-20b-ollama",
+          "llmlingua2_gpt-oss-20b-ollama",
+          "llmlingua_gpt-oss-20b-ollama",
+          "selective_context_gpt-oss-20b-ollama"
+        ],
+        "has_all_3_mckp_strategies": false,
+        "n_binding_if_cost_column": 11,
+        "is_thesis_8192_source": false
+      },
+      {
+        "path_relative_to_repo": "tests/ollama-local/benchmark_matrix_compressores/runs/llama3.1-8b-instruct-q8_0/ctx-8192/benchmark_results.csv",
+        "rows": 88,
+        "n_distinct_cases": 22,
+        "base_strategies": [
+          "cpc_llama3.1-8b-instruct-q8",
+          "llmlingua2_llama3.1-8b-instruct-q8",
+          "llmlingua_llama3.1-8b-instruct-q8",
+          "selective_context_llama3.1-8b-instruct-q8"
+        ],
+        "has_all_3_mckp_strategies": false,
+        "n_binding_if_cost_column": 11,
+        "is_thesis_8192_source": false
+      },
+      {
+        "path_relative_to_repo": "tests/ollama-local/benchmark_matrix_compressores/runs/qwen3-30b-a3b/ctx-8192/benchmark_results.csv",
+        "rows": 88,
+        "n_distinct_cases": 22,
+        "base_strategies": [
+          "cpc_qwen3:30b-a3b",
+          "llmlingua2_qwen3:30b-a3b",
+          "llmlingua_qwen3:30b-a3b",
+          "selective_context_qwen3:30b-a3b"
+        ],
+        "has_all_3_mckp_strategies": false,
+        "n_binding_if_cost_column": 11,
+        "is_thesis_8192_source": false
+      },
+      {
+        "path_relative_to_repo": "tests/ollama-local/benchmark_mckp_artigo/runs/llama3.1-8b-instruct-q8_0/ctx-8192/benchmark_results.csv",
+        "rows": 22,
+        "n_distinct_cases": 22,
+        "base_strategies": [
+          "mckp"
+        ],
+        "has_all_3_mckp_strategies": false,
+        "n_binding_if_cost_column": 5,
+        "is_thesis_8192_source": false
+      },
+      {
+        "path_relative_to_repo": "tests/ollama-local/benchmark_mckp_smoke_v4/runs/llama3.1-8b-instruct-q8_0/ctx-8192/benchmark_results.csv",
+        "rows": 3,
+        "n_distinct_cases": 1,
+        "base_strategies": [
+          "mckp",
+          "mckp_uniform_control",
+          "raw"
+        ],
+        "has_all_3_mckp_strategies": true,
+        "n_binding_if_cost_column": 1,
+        "is_thesis_8192_source": false
+      },
+      {
+        "path_relative_to_repo": "tests/ollama-local/benchmark_mckp_smoke_v5/runs/llama3.1-8b-instruct-q8_0/ctx-8192/benchmark_results.csv",
+        "rows": 21,
+        "n_distinct_cases": 7,
+        "base_strategies": [
+          "mckp",
+          "mckp_uniform_control",
+          "raw"
+        ],
+        "has_all_3_mckp_strategies": true,
+        "n_binding_if_cost_column": 2,
+        "is_thesis_8192_source": false
+      },
+      {
+        "path_relative_to_repo": "tests/ollama-local/benchmark_mckp_v6/runs/llama3.1-8b-instruct-q8_0/ctx-8192/benchmark_results.csv",
+        "rows": 210,
+        "n_distinct_cases": 70,
+        "base_strategies": [
+          "mckp",
+          "mckp_uniform_control",
+          "raw"
+        ],
+        "has_all_3_mckp_strategies": true,
+        "n_binding_if_cost_column": 21,
+        "is_thesis_8192_source": true
+      },
+      {
+        "path_relative_to_repo": "tests/ollama-local/ollama_benchmark_runs/runs/llama3.1-8b-instruct-q8_0/ctx-8192/benchmark_results.csv",
+        "rows": 22,
+        "n_distinct_cases": 22,
+        "base_strategies": [
+          "raw"
+        ],
+        "has_all_3_mckp_strategies": false,
+        "n_binding_if_cost_column": null,
+        "is_thesis_8192_source": false
+      }
+    ],
+    "note_other_sources": "benchmark_mckp_artigo (ctx-8192) tem só 22 linhas e apenas mckp (interrompido); smoke_v4 tem 1 caso e smoke_v5 tem 7 casos; demais CSVs em ctx-8192 são triagem de compressores/estratégias sem as 3 estratégias MCKP/uniforme/raw juntas."
+  }
+}

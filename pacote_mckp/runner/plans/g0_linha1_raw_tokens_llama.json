@@ -1,0 +1,21 @@
+{
+  "name": "G0 Linha 1 — Raw por tokens no Llama (115 antigos + casos novos congelados)",
+  "jobs": [
+    {
+      "label": "l1_raw_tokens_llama_old115",
+      "model": "llama3.1:8b-instruct-q8_0",
+      "num_ctx": 2048,
+      "strategies": ["${RAW_TOKENS_STRATEGY}"],
+      "frozen_data_dir": "${OLD115_FROZEN_DIR}",
+      "dataset_role": "old_115"
+    },
+    {
+      "label": "l1_raw_tokens_llama_new",
+      "model": "llama3.1:8b-instruct-q8_0",
+      "num_ctx": 2048,
+      "strategies": ["${RAW_TOKENS_STRATEGY}"],
+      "frozen_data_dir": "${NEW_FROZEN_DIR}",
+      "dataset_role": "new_cases"
+    }
+  ]
+}

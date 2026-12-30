@@ -1,0 +1,57 @@
+{
+  "option_set": [
+    {
+      "compressor": "identity",
+      "param": 1.0
+    },
+    {
+      "compressor": "cpc_minilm",
+      "param": 0.85
+    },
+    {
+      "compressor": "cpc_minilm",
+      "param": 0.55
+    },
+    {
+      "compressor": "cpc_minilm",
+      "param": 0.35
+    },
+    {
+      "compressor": "cpc_minilm",
+      "param": 0.22
+    },
+    {
+      "compressor": "cpc_minilm",
+      "param": 0.14
+    },
+    {
+      "compressor": "llmlingua2",
+      "param": 0.85
+    },
+    {
+      "compressor": "llmlingua2",
+      "param": 0.55
+    },
+    {
+      "compressor": "llmlingua2",
+      "param": 0.35
+    },
+    {
+      "compressor": "llmlingua2",
+      "param": 0.22
+    },
+    {
+      "compressor": "llmlingua2",
+      "param": 0.14
+    },
+    {
+      "compressor": "llmlingua2",
+      "param": 0.09
+    },
+    {
+      "compressor": "omission",
+      "param": 0.0
+    }
+  ],
+  "min_adaptive_rate": 0.12
+}

@@ -1,0 +1,22 @@
+{
+  "name": "G0 Linha 6 — Qwen ~35B (Raw por tokens, uniforme, MCKP, greedy) em casos novos",
+  "jobs": [
+    {
+      "label": "l6_qwen35b_main_new",
+      "model": "${QWEN35B_TAG}",
+      "num_ctx": 2048,
+      "strategies": ["${RAW_TOKENS_STRATEGY}", "mckp", "mckp_uniform_control"],
+      "frozen_data_dir": "${NEW_FROZEN_DIR}",
+      "dataset_role": "new_cases"
+    },
+    {
+      "label": "l6_qwen35b_greedy_new",
+      "model": "${QWEN35B_TAG}",
+      "num_ctx": 2048,
+      "strategies": ["mckp"],
+      "mckp_config": "../configs/mckp_greedy.json",
+      "frozen_data_dir": "${NEW_FROZEN_DIR}",
+      "dataset_role": "new_cases"
+    }
+  ]
+}

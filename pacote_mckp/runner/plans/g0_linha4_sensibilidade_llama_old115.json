@@ -1,0 +1,23 @@
+{
+  "name": "G0 Linha 4 — Sensibilidade pesos 1/3 e mu=0.3 no Llama, 115 antigos (só sensibilidade)",
+  "jobs": [
+    {
+      "label": "l4_pesos_tercos_llama_old115",
+      "model": "llama3.1:8b-instruct-q8_0",
+      "num_ctx": 2048,
+      "strategies": ["mckp"],
+      "mckp_config": "../configs/mckp_pesos_tercos.json",
+      "frozen_data_dir": "${OLD115_FROZEN_DIR}",
+      "dataset_role": "old_115"
+    },
+    {
+      "label": "l4_mu_03_llama_old115",
+      "model": "llama3.1:8b-instruct-q8_0",
+      "num_ctx": 2048,
+      "strategies": ["mckp"],
+      "mckp_config": "../configs/mckp_mu_03.json",
+      "frozen_data_dir": "${OLD115_FROZEN_DIR}",
+      "dataset_role": "old_115"
+    }
+  ]
+}

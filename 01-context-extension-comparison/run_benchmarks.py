@@ -36,7 +36,11 @@ logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(mes
 # Adiciona o diretório ao path
 sys.path.insert(0, str(Path(__file__).parent))
 
-from dotenv import load_dotenv
+try:
+    from dotenv import load_dotenv
+except ImportError:  # permite --help e testes unitários sem python-dotenv instalado
+    def load_dotenv(*args, **kwargs):
+        return False
 
 # Carrega .env
 load_dotenv(Path(__file__).parent.parent / ".env")
@@ -50,7 +54,14 @@ from context_strategies import (
 )
 from prompt_compression import OllamaSemanticCompressor, PerplexityCompressor
 from rsaw import RSAWStrategy
-from mckp import MCKPStrategy, MCKPConfig
+from mckp import (
+    MCKPConfig,
+    MCKPStrategy,
+    TiktokenTokenCounter,
+    compute_context_budget,
+    load_mckp_config,
+    truncate_to_token_budget,
+)
 
 
 # ---------------------------------------------------------------------------
@@ -190,12 +201,81 @@ def _output_from_ollama_call(
 
 
 def create_raw_strategy(model: str) -> Callable[[str, str], StrategyOutput]:
-    """Estratégia baseline: envia contexto bruto para o LLM (compressão identidade)."""
+    """Estratégia baseline histórica: corte por caracteres, mantida para reprodutibilidade."""
     base_fn = _route_api_strategy(model)
 
     def strategy_fn(context: str, query: str) -> StrategyOutput:
         answer = base_fn(context, query)
         return _output_from_ollama_call(answer, base_fn, context)
+
+    return strategy_fn
+
+
+def create_raw_tokens_strategy(
+    model: str,
+    *,
+    token_counter=None,
+    prompt_builder: Callable[[str, str], str] = build_ollama_prompt,
+    output_tokens: int | None = None,
+    token_safety_margin: int = 256,
+) -> Callable[[str, str], StrategyOutput]:
+    """Baseline Raw cortado por tokens no MESMO orçamento efetivo do MCKP (R4).
+
+    O `raw` antigo é preservado sem alteração. Esta variante usa o mesmo contador
+    de tokens do MCKP (TiktokenTokenCounter por padrão) e a mesma fórmula de
+    reserva sobre a janela (`OLLAMA_NUM_CTX` - overhead do prompt - saída - margem),
+    com truncate_context=False para que nenhum corte por caracteres interfira.
+    Registra tokens enviados de contexto e orçamento no `details` do CSV.
+    """
+    counter = token_counter or TiktokenTokenCounter()
+    num_ctx = int(os.environ.get("OLLAMA_NUM_CTX", "8192"))
+    max_output = (
+        int(output_tokens)
+        if output_tokens is not None
+        else int(os.environ.get("OLLAMA_MAX_OUTPUT_TOKENS", "500"))
+    )
+    base_fn = create_ollama_strategy(model, truncate_context=False)
+
+    def strategy_fn(context: str, query: str) -> StrategyOutput:
+        budget = compute_context_budget(
+            model_context_tokens=num_ctx,
+            query=query,
+            prompt_builder=prompt_builder,
+            token_counter=counter,
+            output_tokens=max_output,
+            token_safety_margin=token_safety_margin,
+            fallback_budget_tokens=num_ctx,
+        )
+        max_prompt_tokens = num_ctx - max_output - token_safety_margin
+        selection_budget = budget
+        truncated = ""
+        context_tokens = 0
+        prompt_tokens = 0
+        for _ in range(25):
+            truncated = truncate_to_token_budget(context, selection_budget, counter)
+            context_tokens = counter.count(truncated)
+            prompt_tokens = counter.count(prompt_builder(truncated, query))
+            overflow = max(
+                0, context_tokens - budget, prompt_tokens - max_prompt_tokens
+            )
+            if overflow == 0:
+                break
+            selection_budget = max(0, min(selection_budget, budget) - overflow - 1)
+
+        answer = base_fn(truncated, query)
+        out = _output_from_ollama_call(answer, base_fn, truncated)
+        details = dict(out.details)
+        details.update({
+            "raw_tokens_budget_tokens": budget,
+            "raw_tokens_selection_budget_tokens": selection_budget,
+            "raw_tokens_context_tokens": context_tokens,
+            "raw_tokens_prompt_tokens": prompt_tokens,
+            "raw_tokens_actual_prompt_within_budget": int(
+                prompt_tokens + max_output + token_safety_margin <= num_ctx
+            ),
+        })
+        out.details = details
+        return out
 
     return strategy_fn
 
@@ -447,29 +527,32 @@ def create_mckp_strategy(
     mu: float | None = None,
     distance: str | None = None,
     budget_bucket: int | None = None,
-    selection_mode: str = "mckp",
+    selection_mode: str | None = None,
+    mckp_config: str | Path | None = None,
     option_cache: Dict[str, tuple[str, float]] | None = None,
 ) -> Callable[[str, str], str]:
     """
     Estratégia MCKP, compressão seletiva por partição resolvida como problema
-    da mochila de múltipla escolha. Lê a configuração de mckp/config.json e
-    ajusta o orçamento de contexto ao num_ctx da rodada.
+    da mochila de múltipla escolha. Lê mckp/config.json e aplica por cima o JSON
+    de mckp_config (--mckp-config) e depois flags explícitas (mu, distance,
+    budget_bucket, selection_mode), tudo em memória. Ajusta o orçamento efetivo
+    de contexto ao num_ctx da rodada por fórmula de reserva (mckp/budget.py).
     """
     config_path = Path(__file__).parent / "mckp" / "config.json"
-    config = MCKPConfig.from_json(config_path)
+    config = load_mckp_config(
+        config_path,
+        override_path=mckp_config,
+        mu=mu,
+        distance=distance,
+        budget_bucket=budget_bucket,
+        selection_mode=selection_mode,
+    )
     config.summarizer_model = model
-    config.selection_mode = selection_mode
     # O controle uniforme compartilha as mesmas partições estruturais do MCKP;
     # ele difere apenas por aplicar uma única família/taxa a todas as partições
     # (via UniformControlSolver), em vez da alocação seletiva do MCKP. Isso
     # isola exclusivamente o efeito da alocação e mantém os dois comparáveis
     # partição a partição, sem a partição-única que estourava o tokenizador.
-    if mu is not None:
-        config.mu = mu
-    if distance is not None:
-        config.distance = distance
-    if budget_bucket is not None:
-        config.budget_bucket = budget_bucket
     # O orçamento efetivo é derivado da janela de contexto da rodada.
     config.model_context_tokens = int(os.environ.get("OLLAMA_NUM_CTX", config.budget_tokens))
     config.output_tokens = int(os.environ.get("OLLAMA_MAX_OUTPUT_TOKENS", "500"))
@@ -583,7 +666,7 @@ def parse_args() -> argparse.Namespace:
         "--strategies",
         type=str,
         default="all",
-        help="Estratégias a testar (comma-separated). Opções: raw, sliding_window, parallel_window, semantic_compression, llmlingua, llmlingua2, selective_context, cpc, rig, rsaw, mckp, mckp_uniform_control, mock, all"
+        help="Estratégias a testar (comma-separated). Opções: raw, raw_tokens, sliding_window, parallel_window, semantic_compression, llmlingua, llmlingua2, selective_context, cpc, rig, rsaw, mckp, mckp_uniform_control, greedy, mock, all"
     )
     
     parser.add_argument(
@@ -646,7 +729,19 @@ def parse_args() -> argparse.Namespace:
         default=None,
         help="Quantização do orçamento; use 1 para solução exata.",
     )
-    
+    parser.add_argument(
+        "--mckp-config",
+        type=str,
+        default=None,
+        help=(
+            "Arquivo JSON com campos do MCKP (weights, mu, selection_mode, "
+            "option_set etc.) aplicados sobre mckp/config.json em memória, sem "
+            "modificá-lo em disco. Flags --mckp-mu, --mckp-distance e "
+            "--mckp-budget-bucket explícitas têm precedência sobre o JSON. "
+            "Para a seleção gulosa também há --strategies greedy."
+        ),
+    )
+
     return parser.parse_args()
 
 
@@ -685,6 +780,7 @@ def main():
     shared_mckp_option_cache: Dict[str, tuple[str, float]] = {}
     strategy_factories = {
         "raw": lambda m: create_raw_strategy(m),
+        "raw_tokens": lambda m: create_raw_tokens_strategy(m),
         "sliding_window": lambda m: create_sliding_window_strategy(m),
         "parallel_window": lambda m: create_parallel_window_strategy(m),
         "semantic_compression": lambda m: create_semantic_compression_strategy(m),
@@ -699,6 +795,8 @@ def main():
             mu=args.mckp_mu,
             distance=args.mckp_distance,
             budget_bucket=args.mckp_budget_bucket,
+            mckp_config=args.mckp_config,
+            selection_mode=None,
             option_cache=shared_mckp_option_cache,
         ),
         "mckp_uniform_control": lambda m: create_mckp_strategy(
@@ -707,6 +805,16 @@ def main():
             distance="none",
             budget_bucket=1,
             selection_mode="uniform_control",
+            mckp_config=args.mckp_config,
+            option_cache=shared_mckp_option_cache,
+        ),
+        "greedy": lambda m: create_mckp_strategy(
+            m,
+            mu=args.mckp_mu,
+            distance=args.mckp_distance,
+            budget_bucket=args.mckp_budget_bucket,
+            mckp_config=args.mckp_config,
+            selection_mode="greedy",
             option_cache=shared_mckp_option_cache,
         ),
     }

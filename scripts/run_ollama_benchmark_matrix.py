@@ -127,6 +127,10 @@ def write_run_manifest(
         for name in benchmarks
         if (data_dir / f"{name}.jsonl").exists()
     }
+    mckp_config_arg = getattr(args, "mckp_config", None)
+    override_path = (
+        Path(mckp_config_arg).expanduser().resolve() if mckp_config_arg else None
+    )
     manifest = {
         "created_at": datetime.now(timezone.utc).isoformat(),
         "model": model,
@@ -138,6 +142,10 @@ def write_run_manifest(
         "mckp_mu": args.mckp_mu,
         "mckp_distance": args.mckp_distance,
         "mckp_budget_bucket": args.mckp_budget_bucket,
+        "mckp_config_override": str(override_path) if override_path else None,
+        "mckp_config_override_sha256": (
+            file_sha256(override_path) if override_path and override_path.exists() else None
+        ),
         "command": command,
         "dataset_sha256": dataset_hashes,
         "mckp_config_sha256": file_sha256(
@@ -251,6 +259,12 @@ def parse_args() -> argparse.Namespace:
         default=None,
     )
     parser.add_argument("--mckp-budget-bucket", type=int, default=None)
+    parser.add_argument(
+        "--mckp-config",
+        type=str,
+        default=None,
+        help="JSON de override de config MCKP repassado a run_benchmarks.py (--mckp-config)",
+    )
     parser.add_argument("--output-root", type=Path, default=DEFAULT_OUTPUT_ROOT)
     parser.add_argument("--full", action="store_true", help="Executa configuração completa")
     parser.add_argument(
@@ -279,7 +293,10 @@ def main() -> int:
         print(f"Comparação salva em: {save_context_comparison(args.output_root)}")
         return 0
 
-    if any(name.strip().startswith("mckp") for name in args.strategies.split(",")):
+    if any(
+        name.strip().startswith("mckp") or name.strip() == "greedy"
+        for name in args.strategies.split(",")
+    ):
         minimum = "20" if args.full else "3"
         subprocess.run(
             [
@@ -345,6 +362,13 @@ def main() -> int:
                 if args.mckp_budget_bucket is not None:
                     command.extend(
                         ["--mckp-budget-bucket", str(args.mckp_budget_bucket)]
+                    )
+                if args.mckp_config is not None:
+                    command.extend(
+                        [
+                            "--mckp-config",
+                            str(Path(args.mckp_config).expanduser().resolve()),
+                        ]
                     )
 
                 print(f"\nRUN {model} com num_ctx={num_ctx}")

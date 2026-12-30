@@ -19,13 +19,19 @@ from datetime import datetime, timezone
 from typing import Callable, Dict, List, Optional, Tuple
 
 from .audit import append_audit
+from .budget import compute_context_budget
 from .importance import ImportanceScorer
 from .models import MCKPConfig
 from .options import OptionGenerator
 from .partitioner import build_partitioner
 from .reconstructor import reconstruct
 from .reconstructor import serialized_option_cost
-from .solver import MCKPSolver, UniformControlSolver
+from .solver import (
+    InfeasibleMCKPError,
+    MCKPSolver,
+    UniformControlSolver,
+    greedy_select,
+)
 from .tokenization import DEFAULT_TOKEN_COUNTER, TokenCounter
 
 try:
@@ -68,6 +74,9 @@ class MCKPStrategy(ContextStrategy):
         )
         if config.selection_mode == "uniform_control":
             self.solver = UniformControlSolver()
+        elif config.selection_mode == "greedy":
+            # Seleção por função pura greedy_select: não instancia MCKPSolver nem chama solve.
+            self.solver = None
         else:
             self.solver = MCKPSolver(
                 mu=config.mu,
@@ -77,18 +86,18 @@ class MCKPStrategy(ContextStrategy):
         self.last_diagnostics: Dict[str, object] = {}
 
     def _budget(self, query: str) -> int:
-        if self.config.model_context_tokens is not None:
-            prompt_without_context = self.prompt_builder("", query)
-            reserved = self.token_counter.count(prompt_without_context)
-            reserved += self.config.output_tokens + self.config.token_safety_margin
-            budget = self.config.model_context_tokens - reserved
-        else:
-            budget = self.config.budget_tokens
-        if budget < 0:
-            raise MCKPBudgetError(
-                "prompt, saída e margem de segurança excedem a janela do modelo"
+        try:
+            return compute_context_budget(
+                model_context_tokens=self.config.model_context_tokens,
+                query=query,
+                prompt_builder=self.prompt_builder,
+                token_counter=self.token_counter,
+                output_tokens=self.config.output_tokens,
+                token_safety_margin=self.config.token_safety_margin,
+                fallback_budget_tokens=self.config.budget_tokens,
             )
-        return int(budget)
+        except ValueError as exc:
+            raise MCKPBudgetError(str(exc)) from exc
 
     def process(
         self,
@@ -151,25 +160,61 @@ class MCKPStrategy(ContextStrategy):
         options = self.option_generator.generate(
             partitions, query, option_set=option_set
         )
-        solution = self.solver.solve(options, budget)
-        compressed = reconstruct(solution.chosen)
-        actual_cost = self.token_counter.count(compressed)
+        max_prompt_tokens = None
+        if self.config.model_context_tokens is not None:
+            max_prompt_tokens = (
+                self.config.model_context_tokens
+                - self.config.output_tokens
+                - self.config.token_safety_margin
+            )
+
+        # A contagem do prompt montado pode diferir por algumas unidades da soma
+        # das contagens isoladas (junções de tokens BPE entre contexto, separadores
+        # e template). Se isso consumir a margem e passar de 1 token do teto, re-solve
+        # no MESMO cardápio com orçamento de seleção reduzido até caber com folga.
+        selection_budget = budget
+        budget_repair_iterations = 0
+        for _ in range(25):
+            try:
+                if self.config.selection_mode == "greedy":
+                    solution = greedy_select(options, selection_budget)
+                else:
+                    solution = self.solver.solve(options, selection_budget)
+            except InfeasibleMCKPError as exc:
+                raise MCKPBudgetError(
+                    f"prompt e reservas não cabem na janela dentro do orçamento: {exc}"
+                ) from exc
+            compressed = reconstruct(solution.chosen)
+            actual_cost = self.token_counter.count(compressed)
+            prompt_tokens = self.token_counter.count(
+                self.prompt_builder(compressed, query)
+            )
+            context_overflow = max(0, actual_cost - budget)
+            prompt_overflow = (
+                max(0, prompt_tokens - max_prompt_tokens)
+                if max_prompt_tokens is not None
+                else 0
+            )
+            overflow = max(0, context_overflow, prompt_overflow)
+            if overflow == 0:
+                break
+            budget_repair_iterations += 1
+            selection_budget = max(0, min(selection_budget, budget) - overflow - 1)
+        else:
+            raise MCKPBudgetError(
+                "não foi possível ajustar o prompt ao orçamento após 25 re-soluções"
+            )
+
         if actual_cost > budget:
             raise MCKPBudgetError(
                 f"reconstrução excedeu o orçamento: {actual_cost} > {budget} tokens"
             )
-        prompt_tokens = self.token_counter.count(self.prompt_builder(compressed, query))
-        if self.config.model_context_tokens is not None:
-            reserved_total = (
-                prompt_tokens
-                + self.config.output_tokens
-                + self.config.token_safety_margin
+        if max_prompt_tokens is not None and prompt_tokens > max_prompt_tokens:
+            raise MCKPBudgetError(
+                "prompt final e reservas excederam a janela: "
+                f"{prompt_tokens + self.config.output_tokens + self.config.token_safety_margin} "
+                f"> {self.config.model_context_tokens} tokens"
             )
-            if reserved_total > self.config.model_context_tokens:
-                raise MCKPBudgetError(
-                    "prompt final e reservas excederam a janela: "
-                    f"{reserved_total} > {self.config.model_context_tokens} tokens"
-                )
 
         failures = list(self.option_generator.failures)
         if failures:
@@ -179,6 +224,8 @@ class MCKPStrategy(ContextStrategy):
             )
         self.last_diagnostics = {
             "budget_tokens": budget,
+            "selection_budget_tokens": selection_budget,
+            "budget_repair_iterations": budget_repair_iterations,
             "solver_cost_tokens": solution.total_cost,
             "actual_context_tokens": actual_cost,
             "prompt_tokens": prompt_tokens,

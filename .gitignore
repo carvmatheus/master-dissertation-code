@@ -20,3 +20,6 @@ dartboard_*.npy
 
 # venvs auxiliares
 .venv-*/
+
+# Resultados do run-test-deploy.sh
+resultados-mac/

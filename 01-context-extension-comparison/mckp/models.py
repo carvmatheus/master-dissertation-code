@@ -14,9 +14,10 @@ dissertação) em objetos concretos:
 from __future__ import annotations
 
 import json
+from copy import deepcopy
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Mapping, Optional
 
 
 @dataclass
@@ -70,7 +71,7 @@ class MCKPConfig:
     positional_shape: str = "central"        # "central" | "u_shaped" | "flat"
     mu: float = 0.0                          # penalização de transição
     distance: str = "compressor_family"      # "compressor_family" | "param_diff" | "none"
-    selection_mode: str = "mckp"             # "mckp" | "uniform_control"
+    selection_mode: str = "mckp"             # "mckp" | "uniform_control" | "greedy"
     option_set: List[Dict[str, float]] = field(
         default_factory=lambda: [
             {"compressor": "identity", "param": 1.0},
@@ -124,7 +125,7 @@ class MCKPConfig:
             raise ValueError("mu não pode ser negativo")
         if self.distance not in {"compressor_family", "param_diff", "none"}:
             raise ValueError(f"distance inválida: {self.distance}")
-        if self.selection_mode not in {"mckp", "uniform_control"}:
+        if self.selection_mode not in {"mckp", "uniform_control", "greedy"}:
             raise ValueError(f"selection_mode inválido: {self.selection_mode}")
         if not self.option_set:
             raise ValueError("option_set não pode ser vazio")
@@ -134,8 +135,40 @@ class MCKPConfig:
             raise ValueError("min_adaptive_rate deve estar em (0, 1]")
 
     @classmethod
-    def from_json(cls, path: str | Path) -> "MCKPConfig":
+    def from_json(
+        cls,
+        path: str | Path,
+        overrides: Optional[Mapping[str, Any]] = None,
+    ) -> "MCKPConfig":
         with open(path, "r", encoding="utf-8") as f:
             raw = json.load(f)
-        known = {k: raw[k] for k in raw if k in cls.__dataclass_fields__}
-        return cls(**known)
+        if not isinstance(raw, dict):
+            raise ValueError(f"configuração em {path} deve ser um objeto JSON")
+        merged = {k: raw[k] for k in raw if k in cls.__dataclass_fields__}
+        if overrides:
+            merged.update(
+                {k: v for k, v in overrides.items() if k in cls.__dataclass_fields__}
+            )
+        return cls(**deepcopy(merged))
+
+
+def load_mckp_config(
+    base_path: str | Path,
+    override_path: str | Path | None = None,
+    **overrides: Any,
+) -> MCKPConfig:
+    """Carrega a config base com sobrescritas em memória, sem gravar em disco.
+
+    Precedência: `base_path` < campos do JSON `override_path` < argumentos
+    nomeados não None em `overrides`. Campos não informados mantêm o valor de
+    `base_path`; campos desconhecidos são ignorados (mesmo contrato de `from_json`).
+    A validação completa (`MCKPConfig.validate`) roda após a fusão.
+    """
+    override_raw: Dict[str, Any] = {}
+    if override_path is not None:
+        with open(override_path, "r", encoding="utf-8") as f:
+            override_raw = json.load(f)
+        if not isinstance(override_raw, dict):
+            raise ValueError("o JSON de override de config MCKP deve ser um objeto")
+    explicit = {k: v for k, v in overrides.items() if v is not None}
+    return MCKPConfig.from_json(base_path, overrides={**override_raw, **explicit})
